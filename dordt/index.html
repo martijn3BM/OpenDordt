@@ -34,7 +34,8 @@ const L=[
 {id:'jelier',n:'Jelier',t:'Bedrijfspand Jelier',a:'Einsteinstraat 10',x:103235,y:421394,f:'jelier.jpg',o:'Nieuw bedrijfspand met kantoren aan de straat en een hoge hal erachter.'},
 {id:'hendrikstraat',n:'Hendrikstraat 47',t:'Hendrikstraat 47',a:'Hendrikstraat 47',x:105876,y:424206,f:'hendrikstraat.jpg',o:'Hoekpand uit 1910 met atelier, bovenwoning en dakterras.'},
 {id:'reewegoost',n:'Reeweg Oost 63-69',t:'Winkel In de Bogaard',a:'Reeweg Oost 63-69',x:106259,y:424638,f:'reewegoost.jpg',o:'Groentewinkel, kaas en slagerij achter vier trapgevels, met keuken en koelcel.'},
-{id:'rijksstraatweg',n:'Rijksstraatweg 68',t:'Schuren Rijksstraatweg',a:'Rijksstraatweg 68',x:103697,y:420182,f:'rijksstraatweg.jpg',o:'Erf met een woonhuis en grote houten schuren die aan elkaar vast staan.'}];
+{id:'rijksstraatweg',n:'Rijksstraatweg 68',t:'Schuren Rijksstraatweg',a:'Rijksstraatweg 68',x:103697,y:420182,f:'rijksstraatweg.jpg',o:'Erf met een woonhuis en grote houten schuren die aan elkaar vast staan.'},
+{id:'grotekerk',n:'Grote Kerk',t:'Grote Kerk',a:'Lange Geldersekade 2',x:104893,y:425310,f:'grotekerk.jpg',o:'De grote stadskerk aan het water, met toren, klokken, carillon, glas-in-lood en twee orgels.'}];
 const KEY='dordt-bezocht',$=s=>document.querySelector(s),kaart=$('#kaart');let S={};
 try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 /* bezoek uit de link meenemen: sommige browsers delen de opslag niet tussen losse bestanden */
@@ -51,7 +52,7 @@ function teken(){beperk();for(const[q,x,y,r]of IM){const[a,b]=px(x,y);$(q).style
  const R=[];for(const l of L)l.sp.hidden=false;if(W<520)for(const l of[...L].sort((a,b)=>(b.id===sel)-(a.id===sel)))l.r=l.el.getBoundingClientRect();
  if(W<520){const bol=L.map(l=>[l.l?l.r.right-44:l.r.left,l.r.top,l.l?l.r.right:l.r.left+44,l.r.bottom,l]),raak=(a,b)=>a[0]<b[2]&&b[0]<a[2]&&a[1]<b[3]-4&&b[1]<a[3]-4;for(const l of[...L].sort((a,b)=>(b.id===sel)-(a.id===sel))){const r=[l.r.left,l.r.top,l.r.right,l.r.bottom];if(l.id!==sel&&l.uit||R.some(q=>raak(r,q))||bol.some(q=>q[4]!==l&&raak(r,q)))l.sp.hidden=true;else R.push(r)}}}
 function vlieg(x,y,s){cancelAnimationFrame(anim);const a={...v},t0=performance.now(),D=matchMedia('(prefers-reduced-motion:reduce)').matches?1:700;(function f(t){const k=Math.min(1,Math.max(0,(t-t0)/D)),e=k*k*(3-2*k);v.s=Math.exp(Math.log(a.s)*(1-e)+Math.log(s)*e);v.x=a.x+(x-a.x)*e;v.y=a.y+(y-a.y)*e;teken();if(k<1)anim=requestAnimationFrame(f)})(t0)}
-const alles=()=>vlieg(105600,424650,Math.min(kaart.clientWidth/1500,kaart.clientHeight/1500));
+const alles=()=>vlieg(105500,424700,Math.min(kaart.clientWidth/1750,kaart.clientHeight/1600));
 function kies(id,ga=1){sel=id;const l=L.find(l=>l.id===id);for(const q of L)q.el.setAttribute('aria-pressed',q===l);if(ga)vlieg(l.x,l.y,Math.min(kaart.clientWidth,kaart.clientHeight)/420);
  $('#info').innerHTML=`<img id="foto" src="kaart/${l.f}" alt="${l.t}"><h2>${l.t}</h2><div class="adr">${l.a}</div><p>${l.o}</p><a class="go" href="locaties/${l.id}${mob?'-licht':''}.html">Ga naar binnen</a><p class="best">${S[id]?'Je bent hier al geweest.':'Loop of vlieg rond en pak de hamer als je wilt verbouwen.'}</p>`}
 function stand(){const k=L.filter(l=>S[l.id]).length;$('#tt').textContent=`${k} van ${L.length}`;$('#balk i').style.width=k/L.length*100+'%';L.forEach((l,i)=>{l.el.className='punt'+(S[l.id]?' klaar':'');l.ic.textContent=S[l.id]?'✓':i+1});teken()}
@@ -63,5 +64,5 @@ kaart.addEventListener('wheel',e=>{e.preventDefault();cancelAnimationFrame(anim)
 $('#zoom').onclick=e=>{const z=e.target.dataset.z;if(z==='0')alles();else if(z)vlieg(v.x,v.y,v.s*z)};
 $('#wis').onclick=()=>{if($('#wis').dataset.ja){S={};bewaar();$('#wis').textContent='Bezochte locaties wissen';delete $('#wis').dataset.ja;stand();kies(sel,0)}else{$('#wis').dataset.ja=1;$('#wis').textContent='Zeker weten? Klik nog een keer om alles te wissen'}};
 addEventListener('resize',teken);addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
-stand();const h=location.hash.slice(1),b=L.find(l=>l.id===h);v.s=Math.min(kaart.clientWidth,kaart.clientHeight)/1500;v.x=105600;kies(b?b.id:'kromhout',0);teken();
+stand();const h=location.hash.slice(1),b=L.find(l=>l.id===h);v.s=Math.min(kaart.clientWidth/1750,kaart.clientHeight/1600);v.x=105500;kies(b?b.id:'kromhout',0);teken();
 </script></body></html>
