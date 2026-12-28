@@ -8,7 +8,7 @@
 .punt{position:absolute;left:0;top:0;border:0;background:none;padding:0;color:#fff;font:600 14px/1.2 "Segoe UI",system-ui,sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px;white-space:nowrap;text-shadow:0 1px 3px #000,0 0 8px #000}
 .punt i{flex:none;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#ffb52e;border:3px solid #1c1f22;box-shadow:0 2px 8px #0009;display:grid;place-items:center;color:#1c1f22;font:700 17px "Segoe UI",sans-serif}
 .punt span{margin-top:-22px}.punt.l{flex-direction:row-reverse}.punt.l i{margin:-22px -22px 0 0}
-.punt.dicht i{background:#5a6166;color:#e8e6e0}.punt.klaar i{background:#7fc06a}.punt[aria-pressed=true] i{outline:3px solid #fff;outline-offset:2px}
+.punt.klaar i{background:#7fc06a}.punt[aria-pressed=true] i{outline:3px solid #fff;outline-offset:2px}
 .punt:focus-visible i{outline:3px solid #fff}
 #zoom{position:absolute;left:14px;top:14px;display:flex;gap:6px}#zij>*{flex-shrink:0}.punt i{text-shadow:none}#zoom button{width:44px;height:44px;font-size:20px;background:#14171ad9;color:#fff}#zoom button:last-child{font-size:12px}
 #kaart small{position:absolute;right:8px;bottom:4px;opacity:.8;text-shadow:0 1px 2px #000;font-size:12px}
@@ -16,17 +16,16 @@
 h1{font-size:38px;line-height:1.02;margin:0 0 14px}h2{font-size:23px;line-height:1.15;margin:0 0 2px;text-wrap:balance}p{margin:0 0 14px}
 #tot{display:flex;justify-content:space-between;align-items:baseline;font-weight:600}#balk{height:8px;background:#0006;margin:6px 0 22px}#balk i{display:block;height:100%;background:#ffb52e;width:0;transition:width .5s}
 #foto{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;margin-bottom:14px;background:#111}
-.adr{opacity:.75;margin-bottom:10px}ul{list-style:none;margin:0 0 16px;padding:0}li{display:flex;gap:10px;padding:5px 0;align-items:center}li b{width:22px;height:22px;border:2px solid #8b9094;border-radius:50%;flex:none;display:grid;place-items:center;font-size:13px;color:#1c1f22}li.ja b{background:#7fc06a;border-color:#7fc06a}
-.best{opacity:.85;font-variant-numeric:tabular-nums}
+.adr{opacity:.75;margin-bottom:10px}.best{opacity:.85;margin-top:14px}
 button,.go{font:700 17px "Segoe UI",system-ui,sans-serif;border:0;border-radius:4px;cursor:pointer}.go{display:block;text-align:center;padding:13px 20px;background:#ffb52e;color:#1c1f22;text-decoration:none}.go:hover{background:#ffc65c}.go:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.nog{padding:12px 14px;background:#2b3034}#wis{margin-top:auto;padding:16px 0 0;background:none;color:#f4f1ea;opacity:.7;font-weight:400;font-size:13px;text-align:left;text-decoration:underline}
+#wis{margin-top:auto;padding:16px 0 0;background:none;color:#f4f1ea;opacity:.7;font-weight:400;font-size:13px;text-align:left;text-decoration:underline}
 @media(max-width:820px){#app{grid-template-columns:1fr;grid-template-rows:42dvh 1fr}#zij{padding:16px 18px calc(16px + env(safe-area-inset-bottom))}h1{font-size:25px;margin-bottom:6px}h1 br{display:none}#balk{margin-bottom:14px}#foto{aspect-ratio:21/9}.punt i{width:38px;height:38px;margin:-19px 0 0 -19px}.punt.l i{margin:-19px -19px 0 0}.punt span{margin-top:-19px;font-size:13px}#zoom{top:8px;left:8px}}
 @media(max-height:480px) and (min-width:560px){#app{grid-template-columns:1fr 320px;grid-template-rows:1fr}#zij{padding:14px 18px}#foto{display:none}h1{font-size:23px}}
 @media(prefers-reduced-motion:reduce){#balk i{transition:none}}
 </style></head><body><div id="app">
 <div id="kaart"><img id="wijd" src="kaart/wijd.jpg" alt=""><img id="stad" src="kaart/stad.jpg" alt=""><img id="jel" src="kaart/luchtjelier.jpg" alt=""><img id="rij" src="kaart/luchtrijks.jpg" alt=""><img id="ree" src="kaart/luchtreeweg.jpg" alt=""><div id="punten"></div>
 <div id="zoom"><button data-z="1.6" aria-label="Inzoomen">+</button><button data-z=".625" aria-label="Uitzoomen">−</button><button data-z="0" aria-label="Hele stad tonen">Alles</button></div><small>Luchtfoto: Beeldmateriaal.nl via PDOK (CC BY 4.0)</small></div>
-<aside id="zij"><h1>Open Dordt<br> Game</h1><div id="tot"><span>Stadsscore</span><span id="tt"></span></div><div id="balk"><i></i></div><div id="info" aria-live="polite"></div><button id="wis">Scores wissen</button></aside></div>
+<aside id="zij"><h1>Open Dordt<br> Game</h1><div id="tot"><span>Bezochte locaties</span><span id="tt"></span></div><div id="balk"><i></i></div><div id="info" aria-live="polite"></div><button id="wis">Bezochte locaties wissen</button></aside></div>
 <script>
 const L=[
 {id:'raadtsingel31',n:'Raadtsingel 31',t:'Herenhuis Rozenburg',a:'Burgemeester de Raadtsingel 31',x:105636,y:424583,f:'raadtsingel31.jpg',o:'Wit herenhuis met serre en achterbouw, tegenover het spoor.'},
@@ -36,12 +35,12 @@ const L=[
 {id:'hendrikstraat',n:'Hendrikstraat 47',t:'Hendrikstraat 47',a:'Hendrikstraat 47',x:105876,y:424206,f:'hendrikstraat.jpg',o:'Hoekpand uit 1910 met atelier, bovenwoning en dakterras.'},
 {id:'reewegoost',n:'Reeweg Oost 63-69',t:'Winkel In de Bogaard',a:'Reeweg Oost 63-69',x:106259,y:424638,f:'reewegoost.jpg',o:'Groentewinkel, kaas en slagerij achter vier trapgevels, met keuken en koelcel.'},
 {id:'rijksstraatweg',n:'Rijksstraatweg 68',t:'Schuren Rijksstraatweg',a:'Rijksstraatweg 68',x:103697,y:420182,f:'rijksstraatweg.jpg',o:'Erf met een woonhuis en grote houten schuren die aan elkaar vast staan.'}];
-const KEY='sloop-dordrecht',$=s=>document.querySelector(s),kaart=$('#kaart');let S={};
+const KEY='dordt-bezocht',$=s=>document.querySelector(s),kaart=$('#kaart');let S={};
 try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
-/* score uit de link meenemen: sommige browsers delen de opslag niet tussen losse bestanden */
-const m=/^#r=([a-z0-9]+)\.(\d+)\.(\d+)\.(\d+)$/.exec(location.hash);if(m&&L.some(l=>l.id===m[1]&&!l.dicht)){const o=S[m[1]]||{p:0,s:0,t:0};S[m[1]]={p:Math.min(100,Math.max(o.p,+m[2])),s:(o.s|+m[3])&7,t:+m[4]&&(!o.t||+m[4]<o.t)?+m[4]:o.t};bewaar();history.replaceState(null,'',location.pathname+location.search+'#'+m[1])}
+/* bezoek uit de link meenemen: sommige browsers delen de opslag niet tussen losse bestanden */
+const m=/^#b=([a-z0-9]+)$/.exec(location.hash);if(m&&L.some(l=>l.id===m[1])){S[m[1]]=1;bewaar();history.replaceState(null,'',location.pathname+location.search+'#'+m[1])}
 function bewaar(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-const mob=navigator.maxTouchPoints>0&&!matchMedia('(any-pointer:fine)').matches,bits=n=>(n&1)+(n>>1&1)+(n>>2&1);
+const mob=navigator.maxTouchPoints>0&&!matchMedia('(any-pointer:fine)').matches;
 const IM=[['#wijd',100600,427600,4,4000],['#stad',104200,425600,1,2400],['#jel',103035,421594,.4,1000],['#rij',103497,420382,.4,1000],['#ree',106059,424838,.4,1000]];
 let v={x:105300,y:424650,s:.4},sel=null,anim=0;
 const beperk=()=>{v.s=Math.min(4,Math.max(Math.max(kaart.clientWidth,kaart.clientHeight)/8000,v.s));const a=kaart.clientWidth/2/v.s,b=kaart.clientHeight/2/v.s;v.x=Math.min(108600-a,Math.max(100600+a,v.x));v.y=Math.min(427600-b,Math.max(419600+b,v.y))};
@@ -54,16 +53,15 @@ function teken(){beperk();for(const[q,x,y,r]of IM){const[a,b]=px(x,y);$(q).style
 function vlieg(x,y,s){cancelAnimationFrame(anim);const a={...v},t0=performance.now(),D=matchMedia('(prefers-reduced-motion:reduce)').matches?1:700;(function f(t){const k=Math.min(1,Math.max(0,(t-t0)/D)),e=k*k*(3-2*k);v.s=Math.exp(Math.log(a.s)*(1-e)+Math.log(s)*e);v.x=a.x+(x-a.x)*e;v.y=a.y+(y-a.y)*e;teken();if(k<1)anim=requestAnimationFrame(f)})(t0)}
 const alles=()=>vlieg(105600,424650,Math.min(kaart.clientWidth/1500,kaart.clientHeight/1500));
 function kies(id,ga=1){sel=id;const l=L.find(l=>l.id===id);for(const q of L)q.el.setAttribute('aria-pressed',q===l);if(ga)vlieg(l.x,l.y,Math.min(kaart.clientWidth,kaart.clientHeight)/420);
- const r=S[id]||{p:0,s:0},doel=[['Sloop 80% van het pand',1],['Doe dat binnen 3 minuten',2],['Houd de schade aan de buurt op 2% of minder',4]];
- $('#info').innerHTML=`<img id="foto" src="kaart/${l.f}" alt="${l.t}"><h2>${l.t}</h2><div class="adr">${l.a}</div><p>${l.o}</p>`+(l.dicht?'<div class="nog">Deze locatie is nog niet speelbaar.</div>':`<ul>${doel.map(([t,b])=>`<li class="${r.s&b?'ja':''}"><b>${r.s&b?'✓':''}</b><span>${t}${r.s&b?'<span hidden> (gehaald)</span>':''}</span></li>`).join('')}</ul><p class="best">${r.p?`Beste resultaat: ${r.p}% gesloopt${r.t?', 80% in '+(r.t/60|0)+':'+String(r.t%60).padStart(2,'0'):''}`:'Nog niet gespeeld'}</p><a class="go" href="locaties/${l.id}${mob?'-licht':''}.html">Naar deze locatie</a>`)}
-function stand(){const n=L.filter(l=>!l.dicht),k=n.reduce((a,l)=>a+bits(S[l.id]?.s||0),0);$('#tt').textContent=`${k} van ${n.length*3} doelen`;$('#balk i').style.width=k/n.length/3*100+'%';for(const l of L){l.el.className='punt'+(l.dicht?' dicht':(S[l.id]?.s||0)===7?' klaar':'');l.ic.textContent=l.dicht?'–':bits(S[l.id]?.s||0)+'/3';l.ic.style.fontSize='14px'}teken()}
+ $('#info').innerHTML=`<img id="foto" src="kaart/${l.f}" alt="${l.t}"><h2>${l.t}</h2><div class="adr">${l.a}</div><p>${l.o}</p><a class="go" href="locaties/${l.id}${mob?'-licht':''}.html">Ga naar binnen</a><p class="best">${S[id]?'Je bent hier al geweest.':'Loop of vlieg rond en pak de hamer als je wilt verbouwen.'}</p>`}
+function stand(){const k=L.filter(l=>S[l.id]).length;$('#tt').textContent=`${k} van ${L.length}`;$('#balk i').style.width=k/L.length*100+'%';L.forEach((l,i)=>{l.el.className='punt'+(S[l.id]?' klaar':'');l.ic.textContent=S[l.id]?'✓':i+1});teken()}
 for(const l of L){l.el=document.createElement('button');l.ic=document.createElement('i');l.sp=document.createElement('span');l.el.append(l.ic,l.sp);l.el.onclick=()=>kies(l.id);$('#punten').append(l.el)}
 const pt=new Map();let af=0;kaart.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;kaart.setPointerCapture(e.pointerId);pt.set(e.pointerId,[e.clientX,e.clientY]);cancelAnimationFrame(anim);kaart.classList.add('sleep');af=0});
 kaart.addEventListener('pointermove',e=>{const o=pt.get(e.pointerId);if(!o)return;const n=[e.clientX,e.clientY];if(pt.size===1){v.x-=(n[0]-o[0])/v.s;v.y+=(n[1]-o[1])/v.s}pt.set(e.pointerId,n);if(pt.size===2){const[a,b]=[...pt.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(af)v.s*=d/af;af=d}teken()});
 for(const k of['pointerup','pointercancel'])kaart.addEventListener(k,e=>{pt.delete(e.pointerId);af=0;if(!pt.size)kaart.classList.remove('sleep')});
 kaart.addEventListener('wheel',e=>{e.preventDefault();cancelAnimationFrame(anim);const r=kaart.getBoundingClientRect(),a=e.clientX-r.left-r.width/2,b=e.clientY-r.top-r.height/2,o=v.s;v.s*=Math.exp(-e.deltaY*.0015);beperk();v.x+=a/o-a/v.s;v.y-=b/o-b/v.s;teken()},{passive:false});
 $('#zoom').onclick=e=>{const z=e.target.dataset.z;if(z==='0')alles();else if(z)vlieg(v.x,v.y,v.s*z)};
-$('#wis').onclick=()=>{if($('#wis').dataset.ja){S={};bewaar();$('#wis').textContent='Scores wissen';delete $('#wis').dataset.ja;stand();kies(sel,0)}else{$('#wis').dataset.ja=1;$('#wis').textContent='Zeker weten? Klik nog een keer om alles te wissen'}};
+$('#wis').onclick=()=>{if($('#wis').dataset.ja){S={};bewaar();$('#wis').textContent='Bezochte locaties wissen';delete $('#wis').dataset.ja;stand();kies(sel,0)}else{$('#wis').dataset.ja=1;$('#wis').textContent='Zeker weten? Klik nog een keer om alles te wissen'}};
 addEventListener('resize',teken);addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 stand();const h=location.hash.slice(1),b=L.find(l=>l.id===h);v.s=Math.min(kaart.clientWidth,kaart.clientHeight)/1500;v.x=105600;kies(b?b.id:'kromhout',0);teken();
 </script></body></html>
