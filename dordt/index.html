@@ -1,78 +1,142 @@
 <!DOCTYPE html>
 <html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Open Dordt Game</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#1c1f22;color:#f4f1ea;font:15px/1.45 "Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}html,body{margin:0;height:100%;overflow:hidden;background:#1c1f22;color:#f4f1ea;font:15px/1.45 "Segoe UI",system-ui,sans-serif}
 #app{display:grid;grid-template-columns:1fr 390px;height:100dvh}
 #kaart{position:relative;overflow:hidden;background:#26302e;touch-action:none;cursor:grab}#kaart.sleep{cursor:grabbing}
 #kaart img{position:absolute;left:0;top:0;transform-origin:0 0;user-select:none;-webkit-user-drag:none;pointer-events:none;filter:saturate(.8) brightness(.82)}
-.punt{position:absolute;left:0;top:0;border:0;background:none;padding:0;color:#fff;font:600 14px/1.2 "Segoe UI",system-ui,sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px;white-space:nowrap;text-shadow:0 1px 3px #000,0 0 8px #000}
-.punt i{flex:none;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#ffb52e;border:3px solid #1c1f22;box-shadow:0 2px 8px #0009;display:grid;place-items:center;color:#1c1f22;font:700 17px "Segoe UI",sans-serif}
-.punt span{margin-top:-22px}.punt.l{flex-direction:row-reverse}.punt.l i{margin:-22px -22px 0 0}
-.punt.klaar i{background:#7fc06a}.punt[aria-pressed=true] i{outline:3px solid #fff;outline-offset:2px}
-.punt:focus-visible i{outline:3px solid #fff}
-#zoom{position:absolute;left:14px;top:14px;display:flex;gap:6px}#zij>*{flex-shrink:0}.punt i{text-shadow:none}#zoom button{width:44px;height:44px;font-size:20px;background:#14171ad9;color:#fff}#zoom button:last-child{font-size:12px}
-#kaart small{position:absolute;right:8px;bottom:4px;opacity:.8;text-shadow:0 1px 2px #000;font-size:12px}
-#zij{display:flex;flex-direction:column;overflow:auto;padding:26px 26px calc(20px + env(safe-area-inset-bottom))}
-h1{font-size:38px;line-height:1.02;margin:0 0 14px}h2{font-size:23px;line-height:1.15;margin:0 0 2px;text-wrap:balance}p{margin:0 0 14px}
-#tot{display:flex;justify-content:space-between;align-items:baseline;font-weight:600}#balk{height:8px;background:#0006;margin:6px 0 22px}#balk i{display:block;height:100%;background:#ffb52e;width:0;transition:width .5s}
-#foto{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;margin-bottom:14px;background:#111}
-.adr{opacity:.75;margin-bottom:10px}.best{opacity:.85;margin-top:14px}
-button,.go{font:700 17px "Segoe UI",system-ui,sans-serif;border:0;border-radius:4px;cursor:pointer}.go{display:block;text-align:center;padding:13px 20px;background:#ffb52e;color:#1c1f22;text-decoration:none}.go:hover{background:#ffc65c}.go:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:2px}
-#wis{margin-top:auto;padding:16px 0 0;background:none;color:#f4f1ea;opacity:.7;font-weight:400;font-size:13px;text-align:left;text-decoration:underline}
-@media(max-width:820px){#app{grid-template-columns:1fr;grid-template-rows:42dvh 1fr}#zij{padding:16px 18px calc(16px + env(safe-area-inset-bottom))}h1{font-size:25px;margin-bottom:6px}h1 br{display:none}#balk{margin-bottom:14px}#foto{aspect-ratio:21/9}.punt i{width:38px;height:38px;margin:-19px 0 0 -19px}.punt.l i{margin:-19px -19px 0 0}.punt span{margin-top:-19px;font-size:13px}#zoom{top:8px;left:8px}}
-@media(max-height:480px) and (min-width:560px){#app{grid-template-columns:1fr 320px;grid-template-rows:1fr}#zij{padding:14px 18px}#foto{display:none}h1{font-size:23px}}
-@media(prefers-reduced-motion:reduce){#balk i{transition:none}}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.punt{position:absolute;left:0;top:0;border:0;background:none;padding:0;color:#fff;font:600 14px/1.2 "Segoe UI",system-ui,sans-serif;cursor:pointer;white-space:nowrap;text-shadow:0 1px 3px #000,0 0 8px #000}
+.punt i{position:absolute;left:-18px;top:-18px;width:36px;height:36px;border-radius:50%;background:#ffb52e;border:3px solid #1c1f22;box-shadow:0 2px 8px #0009;display:grid;place-items:center;color:#1c1f22;font:700 14px "Segoe UI",sans-serif;text-shadow:none}
+.punt span{position:absolute;left:24px;top:-9px}.punt.l span{left:auto;right:24px}
+.punt[aria-pressed=true]{z-index:2}.punt[aria-pressed=true] i{background:#fff;outline:3px solid #ffb52e}.punt:focus-visible{outline:0}.punt:focus-visible i{outline:3px solid #fff;outline-offset:2px}
+#zoom{position:absolute;left:14px;top:14px;display:flex;gap:6px;flex-wrap:wrap;z-index:3}#zoom button{min-width:44px;height:44px;padding:0 10px;font-size:20px;background:#14171ad9;color:#fff}#zoom .tk{font-size:13px}
+#laad{position:absolute;left:0;right:0;top:50%;text-align:center;font-weight:600;text-shadow:0 1px 3px #000;pointer-events:none}
+#kaart small{position:absolute;right:8px;bottom:4px;opacity:.8;text-shadow:0 1px 2px #000;font-size:12px;pointer-events:none;text-align:right;left:8px}
+#zij{overflow:auto;padding:26px 22px calc(20px + env(safe-area-inset-bottom))}
+h1{font-size:38px;line-height:1.02;margin:0 0 10px}p{margin:0 0 14px}
+#lijst{list-style:none;margin:16px 0 0;padding:0}#lijst li{border-top:1px solid #ffffff24}#lijst li:last-child{border-bottom:1px solid #ffffff24}
+.naam{display:flex;gap:12px;align-items:center;width:100%;min-height:44px;padding:6px 4px;background:none;color:#f4f1ea;font-weight:600!important;font-size:16px!important;line-height:1.25!important;text-align:left}
+.naam b{flex:none;width:34px;color:#ffb52e;font-weight:700;text-align:right}.naam:hover{background:#ffffff12}
+.open .naam{color:#ffb52e}
+.info{padding:2px 4px 18px}.info img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;margin-bottom:12px;background:#111}.adr{opacity:.75;margin-bottom:8px}
+button,.go{font:700 17px "Segoe UI",system-ui,sans-serif;border:0;border-radius:4px;cursor:pointer}.go{display:block;text-align:center;padding:13px 20px;background:#ffb52e;color:#1c1f22;text-decoration:none}.go:hover{background:#ffc65c}.go:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+@media(max-width:820px){#app{grid-template-columns:1fr;grid-template-rows:46dvh 1fr}#zij{padding:14px 16px calc(16px + env(safe-area-inset-bottom))}h1{font-size:25px;margin-bottom:4px}h1 br{display:none}#lijst{margin-top:8px}.info img{aspect-ratio:21/9}.punt span{font-size:13px;left:18px}.punt.l span{right:18px}.punt i{width:26px;height:26px;left:-13px;top:-13px;font-size:12px;border-width:2px}#zoom{top:8px;left:8px;gap:5px}#zoom button{min-width:40px;padding:0 7px}#zoom .tk{font-size:12px}#kaart small{font-size:10px}}
+@media(max-height:480px) and (min-width:560px){#app{grid-template-columns:1fr 320px;grid-template-rows:1fr}#zij{padding:14px 16px}h1{font-size:23px}}
 </style></head><body><div id="app">
-<div id="kaart"><img id="wijd" src="kaart/wijd.jpg" alt=""><img id="stad" src="kaart/stad.jpg" alt=""><img id="ree" src="kaart/luchtreeweg.jpg" alt=""><img id="wij" src="kaart/luchtwijnstraat.jpg" alt=""><div id="punten"></div>
-<div id="zoom"><button data-z="1.6" aria-label="Inzoomen">+</button><button data-z=".625" aria-label="Uitzoomen">−</button><button data-z="0" aria-label="Hele stad tonen">Alles</button></div><small>Luchtfoto: Beeldmateriaal.nl via PDOK (CC BY 4.0)</small></div>
-<aside id="zij"><h1>Open Dordt<br> Game</h1><div id="tot"><span>Bezochte locaties</span><span id="tt"></span></div><div id="balk"><i></i></div><div id="info" aria-live="polite"></div><button id="wis">Bezochte locaties wissen</button></aside></div>
+<div id="kaart"><canvas id="gl"></canvas><div id="plat" hidden><img id="wijd" data-src="kaart/wijd.jpg" alt=""><img id="stad" data-src="kaart/stad.jpg" alt=""><img id="ree" data-src="kaart/luchtreeweg.jpg" alt=""><img id="wij" data-src="kaart/luchtwijnstraat.jpg" alt=""></div><div id="punten"></div><div id="laad">3D-kaart laden</div>
+<div id="zoom"><button data-z="1.6" aria-label="Inzoomen">+</button><button data-z=".625" aria-label="Uitzoomen">−</button><button class="d3" data-r="-1" aria-label="Kaart linksom draaien">↺</button><button class="d3" data-r="1" aria-label="Kaart rechtsom draaien">↻</button><button class="tk" data-z="0">Hele stad</button><button class="tk" id="wissel">Platte kaart</button></div><small>© 3DBAG door tudelft3d en 3DGI, luchtfoto Beeldmateriaal.nl via PDOK, CC BY 4.0</small></div>
+<aside id="zij"><h1>Open Dordt<br> Game</h1><p style="margin:0">Kies een gebouw: het licht op in de kaart.</p><ol id="lijst"></ol></aside></div>
 <script>
+/* k = kijkrichting van de kaart in graden; ab = zelfde plek, twee versies; g = eigen vorm in stad3d.gz; h = paginanaam als die anders is dan id */
 const L=[
-{id:'raadtsingel31',n:'Raadtsingel 31',t:'Herenhuis Rozenburg',a:'Burgemeester de Raadtsingel 31',x:105636,y:424583,f:'raadtsingel31.jpg',o:'Wit herenhuis met serre en achterbouw, tegenover het spoor.'},
-{id:'julianakerk',n:'Julianakerk',t:'Julianakerk',a:'Mauritsweg 286',x:105203,y:424129,f:'julianakerk.jpg',o:'Zalencomplex met kerkzaal, toren en een groot orgel.'},
-{id:'kromhout',n:'Kerk Kromhout',t:'Kerk aan de Kromhout',a:'Kromhout 149',x:105718,y:425198,f:'kromhout.jpg',o:'Kerk met gewelfd plafond en orgel, ingeklemd tussen de buren.'},
-{id:'hendrikstraat',n:'Hendrikstraat 47',t:'Hendrikstraat 47',a:'Hendrikstraat 47',x:105876,y:424206,f:'hendrikstraat.jpg',o:'Hoekpand uit 1910 met atelier, bovenwoning en dakterras.'},
-{id:'reewegoost',n:'Reeweg Oost 63-69',t:'Winkel In de Bogaard',a:'Reeweg Oost 63-69',x:106259,y:424638,f:'reewegoost.jpg',o:'Groentewinkel, kaas en slagerij achter vier trapgevels, met keuken en koelcel.'},
-{id:'grotekerk',u:1,n:'Grote Kerk',t:'Grote Kerk',a:'Lange Geldersekade 2',x:104893,y:425310,f:'grotekerk.jpg',o:'De grote stadskerk aan het water, met toren, klokken, carillon, glas-in-lood en twee orgels. Voor de toren speel je een film af over de synode van 1619.'},
-{id:'stadhuis',n:'Stadhuis',t:'Stadhuis',a:'Stadhuisplein 1',x:105154,y:425272,f:'stadhuis.jpg',o:'Wit stadhuis boven de haven, met zuilen, twee leeuwen en een klokkentoren.'},
-{id:'onbeschaamde',n:'De Onbeschaamde',t:'De Onbeschaamde',a:'Wijnstraat 123-125',x:105411,y:425684,f:'onbeschaamde.jpg',o:'Stadspaleis uit 1653 met een blote putto boven de deur, een grote zaal en een eiken trap.'},
-{id:'swartsenborch',n:'Huis Swartsenborch',t:'Huis Swartsenborch',a:'Wijnstraat 213',x:105385,y:425500,f:'swartsenborch.jpg',o:'Koopmanshuis met trapgevel, hoge winkelpui, zware balken en hijsdeuren aan de achterkant.'},
-{id:'groothoofdspoort',n:'Groothoofdspoort',t:'Groothoofdspoort',a:'Groothoofd',x:105572,y:425909,f:'groothoofdspoort.jpg',o:'Stadspoort aan het drierivierenpunt, met rijk versierde gevels, een koperen koepel en een open lantaarn.'},
-{id:'meevat',n:'Het Meevat',t:'Het Meevat',a:'Kuipershaven 41-42',x:105359,y:425752,f:'meevat.jpg',o:'Pakhuis aan het water met een rijk versierde gevel, een grote poort en hijsdeuren boven elkaar.'},
-{id:'augustijnenkerk',n:'Augustijnenkerk',t:'Augustijnenkerk',a:'Voorstraat 216',x:105514,y:425450,f:'augustijnenkerk.jpg',o:'Oude kloosterkerk met zijbeuk, genummerde grafzerken en een orgel op een galerij waar je via de trap kunt komen.'},
-{id:'waalsekerk',n:'Waalse kerk',t:'Waalse kerk',a:'Voorstraat, hoek Visstraat',x:105250,y:425291,f:'waalsekerk.jpg',o:'Kerk met een klokkentorentje, houten doophek, overhuifde banken en een orgel op de galerij, zoals getekend in 1959.'},
-{id:'grotekerksplein4',n:'Grotekerksplein 4',t:'Grotekerksplein 4',a:'Grotekerksplein 4',x:104981,y:425332,f:'grotekerksplein4.jpg',o:'Statig huis met een wapen in de gevel, marmeren vestibule, stijlkamers en een grote zolderkamer.'},
-{id:'vredenburg',n:'Vredenburg',t:'Pakhuis Vredenburg',a:'Bomkade 14',x:104650,y:425284,f:'vredenburg.jpg',o:'Pakhuis tussen twee havens, met luiken, vijf vloeren boven elkaar en een zware kap.'},
-{id:'beverschaap',n:'Huis Beverschaap',t:'Huis Beverschaap',a:'Korte Engelenburgerkade 18',x:104890,y:425455,f:'beverschaap.jpg',o:'Patriciërshuis met een bever en een schaap in de gevel, een souterrain aan de haven en trappen tot op de zolder.'},
-{id:'depauw',n:'De Pauw',t:'De Pauw',a:'Voorstraat 259',x:105463,y:425466,f:'depauw.jpg',o:'Oud huis met trapgevel en grote winkelpui, met een gelagkamer, entresol en spiltrappen tot de zolder.'},
-{id:'station',n:'Station',t:'Station Dordrecht',a:'Stationsplein 1',x:105383,y:424568,f:'station.jpg',o:'Stationsgebouw uit 1872, met vestibule, wachtkamers en restauratie zoals op de oude plattegrond.'}];
-const KEY='dordt-bezocht',$=s=>document.querySelector(s),kaart=$('#kaart');let S={};
-try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
-/* bezoek uit de link meenemen: sommige browsers delen de opslag niet tussen losse bestanden */
-const m=/^#b=([a-z0-9]+)$/.exec(location.hash);if(m&&L.some(l=>l.id===m[1])){S[m[1]]=1;bewaar();history.replaceState(null,'',location.pathname+location.search+'#'+m[1])}
-function bewaar(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+{id:'raadtsingel31',n:'Raadtsingel 31',t:'Herenhuis Rozenburg',a:'Burgemeester de Raadtsingel 31',x:105636,y:424583,f:'raadtsingel31.jpg',o:'Wit herenhuis met serre en achterbouw, tegenover het spoor.',k:100},
+{id:'julianakerk',n:'Julianakerk',t:'Julianakerk',a:'Mauritsweg 286',x:105203,y:424129,f:'julianakerk.jpg',o:'Zalencomplex met kerkzaal, toren en een groot orgel.',k:60},
+{id:'kromhout',n:'Kerk Kromhout',t:'Kerk aan de Kromhout',a:'Kromhout 149',x:105718,y:425198,f:'kromhout.jpg',o:'Kerk met gewelfd plafond en orgel, ingeklemd tussen de buren.',k:165},
+{id:'hendrikstraat',n:'Hendrikstraat 47',t:'Hendrikstraat 47',a:'Hendrikstraat 47',x:105876,y:424206,f:'hendrikstraat.jpg',o:'Hoekpand uit 1910 met atelier, bovenwoning en dakterras.',k:240},
+{id:'reewegoost',n:'Reeweg Oost 63-69',t:'Winkel In de Bogaard',a:'Reeweg Oost 63-69',x:106259,y:424638,f:'reewegoost.jpg',o:'Groentewinkel, kaas en slagerij achter vier trapgevels, met keuken en koelcel.',k:240},
+{id:'grotekerk',n:'Grote Kerk',t:'Grote Kerk',a:'Lange Geldersekade 2',x:104893,y:425310,f:'grotekerk.jpg',o:'De grote stadskerk aan het water, met toren, klokken, carillon, glas-in-lood en twee orgels. Voor de toren speel je een film af over de synode van 1619.',k:30,ab:'a'},
+{id:'grotekerk-spits',ab:'b',g:101,h:'grotekerk',hash:'#toren',n:'Grote Kerk met nooit voltooide toren',t:'Grote Kerk met nooit voltooide toren',a:'Lange Geldersekade 2',x:104893,y:425310,f:'grotekerk-spits.jpg',o:'De toren zoals hij bedoeld was: een achtkant met een spits tot 108 meter. De vorm is aangenomen, want een tekening is niet gevonden.',k:30},
+{id:'stadhuis',n:'Stadhuis nu',t:'Stadhuis nu',a:'Stadhuisplein 1',x:105154,y:425272,f:'stadhuis.jpg',o:'Wit stadhuis boven de haven, met zuilen, twee leeuwen en een klokkentoren.',k:37,ab:'a'},
+{id:'stadhuis1730',ab:'b',g:102,n:'Stadhuis rond 1730',t:'Stadhuis rond 1730',a:'Stadhuisplein 1',x:105154,y:425272,f:'stadhuis1730.jpg',o:'Het stadhuis van voor de zuilen, met arkeltorens, kantelen en een dubbele trap, naar een tekening van Cornelis Pronk.',k:37},
+{id:'onbeschaamde',n:'De Onbeschaamde',t:'De Onbeschaamde',a:'Wijnstraat 123-125',x:105411,y:425684,f:'onbeschaamde.jpg',o:'Stadspaleis uit 1653 met een blote putto boven de deur, een grote zaal en een eiken trap.',k:164},
+{id:'swartsenborch',n:'Huis Swartsenborch',t:'Huis Swartsenborch',a:'Wijnstraat 213',x:105385,y:425500,f:'swartsenborch.jpg',o:'Koopmanshuis met trapgevel, hoge winkelpui, zware balken en hijsdeuren aan de achterkant.',k:151},
+{id:'groothoofdspoort',n:'Groothoofdspoort',t:'Groothoofdspoort',a:'Groothoofd',x:105572,y:425909,f:'groothoofdspoort.jpg',o:'Stadspoort aan het drierivierenpunt, met rijk versierde gevels, een koperen koepel en een open lantaarn.',k:71},
+{id:'meevat',n:'Het Meevat',t:'Het Meevat',a:'Kuipershaven 41-42',x:105359,y:425752,f:'meevat.jpg',o:'Pakhuis aan het water met een rijk versierde gevel, een grote poort en hijsdeuren boven elkaar.',k:318},
+{id:'augustijnenkerk',n:'Augustijnenkerk',t:'Augustijnenkerk',a:'Voorstraat 216',x:105514,y:425450,f:'augustijnenkerk.jpg',o:'Oude kloosterkerk met zijbeuk, genummerde grafzerken en een orgel op een galerij waar je via de trap kunt komen.',k:315},
+{id:'waalsekerk',n:'Waalse kerk',t:'Waalse kerk',a:'Voorstraat, hoek Visstraat',x:105250,y:425291,f:'waalsekerk.jpg',o:'Kerk met een klokkentorentje, houten doophek, overhuifde banken en een orgel op de galerij, zoals getekend in 1959.',k:303},
+{id:'grotekerksplein4',n:'Grotekerksplein 4',t:'Grotekerksplein 4',a:'Grotekerksplein 4',x:104981,y:425332,f:'grotekerksplein4.jpg',o:'Statig huis met een wapen in de gevel, marmeren vestibule, stijlkamers en een grote zolderkamer.',k:346},
+{id:'vredenburg',n:'Vredenburg',t:'Pakhuis Vredenburg',a:'Bomkade 14',x:104650,y:425284,f:'vredenburg.jpg',o:'Pakhuis tussen twee havens, met luiken, vijf vloeren boven elkaar en een zware kap.',k:221},
+{id:'beverschaap',n:'Huis Beverschaap',t:'Huis Beverschaap',a:'Korte Engelenburgerkade 18',x:104890,y:425455,f:'beverschaap.jpg',o:'Patriciërshuis met een bever en een schaap in de gevel, een souterrain aan de haven en trappen tot op de zolder.',k:39},
+{id:'depauw',n:'De Pauw',t:'De Pauw',a:'Voorstraat 259',x:105463,y:425466,f:'depauw.jpg',o:'Oud huis met trapgevel en grote winkelpui, met een gelagkamer, entresol en spiltrappen tot de zolder.',k:115},
+{id:'station',n:'Station',t:'Station Dordrecht',a:'Stationsplein 1',x:105383,y:424568,f:'station.jpg',o:'Stationsgebouw uit 1872, met vestibule, wachtkamers en restauratie zoals op de oude plattegrond.',k:259}];
+/* volgorde van de gebouwen in kaart/stad3d.gz (spel-omzetter/kaart3d/maak3d.py) */
+const G3='raadtsingel31 julianakerk kromhout hendrikstraat reewegoost grotekerk stadhuis onbeschaamde swartsenborch groothoofdspoort meevat augustijnenkerk waalsekerk grotekerksplein4 vredenburg beverschaap depauw station'.split(' ');
+const $=s=>document.querySelector(s),kaart=$('#kaart'),cv=$('#gl'),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const mob=navigator.maxTouchPoints>0&&!matchMedia('(any-pointer:fine)').matches;
+let nr=0;for(const l of L){if(l.ab!=='b')nr++;l.nr=nr+(l.ab||'');l.g??=G3.indexOf(l.id)+1;l.z=18}
+let balk=[],sel=null,anim=0,d3=true,klaar3=false;
+/* ---------- platte kaart ---------- */
 const IM=[['#wijd',100600,427600,4,4000],['#stad',104200,425600,1,2400],['#ree',106059,424838,.4,1000],['#wij',104900,426200,.8,1000]];
-let v={x:105300,y:424650,s:.4},sel=null,anim=0;
+const v={x:105400,y:425040,s:.4};
 const beperk=()=>{v.s=Math.min(4,Math.max(Math.max(kaart.clientWidth,kaart.clientHeight)/8000,v.s));const a=kaart.clientWidth/2/v.s,b=kaart.clientHeight/2/v.s;v.x=Math.min(108600-a,Math.max(100600+a,v.x));v.y=Math.min(427600-b,Math.max(419600+b,v.y))};
-const px=(x,y)=>[(x-v.x)*v.s+kaart.clientWidth/2,(v.y-y)*v.s+kaart.clientHeight/2];
-function teken(){beperk();for(const[q,x,y,r]of IM){const[a,b]=px(x,y);$(q).style.transform=`translate(${a}px,${b}px) scale(${r*v.s})`}
- const W=kaart.clientWidth,H=kaart.clientHeight,rand=[];for(const l of L){let[a,b]=px(l.x,l.y),uit=a<0||b<0||a>W||b>H;a=Math.min(W-30,Math.max(30,a));b=Math.min(H-34,Math.max(30,b));if(uit){if(a<240&&b<76)b=80;const vrij=y=>y>=(a<240?76:26)&&y<=H-30&&!rand.some(q=>Math.abs(q[0]-a)<240&&Math.abs(q[1]-y)<42),b0=b;for(let k=0;k<40;k++){const y=b0+(k&1?1:-1)*(k+1>>1)*22;if(vrij(y)){b=y;break}}rand.push([a,b])}const li=l.l?a>150:a>W-150;l.el.style.transform=`translate(${a}px,${b}px)`+(li?' translateX(-100%)':'');l.el.classList.toggle('l',li);l.sp.textContent=l.n+(uit?' ('+(Math.hypot(l.x-v.x,l.y-v.y)/1000).toFixed(1).replace('.',',')+' km)':'');l.uit=uit;l.el.setAttribute('aria-label',l.sp.textContent)}
- /* smal scherm: namen die niet passen weglaten, het bolletje blijft */
- const R=[];for(const l of L)l.sp.hidden=false;if(W<520)for(const l of[...L].sort((a,b)=>(b.id===sel)-(a.id===sel)))l.r=l.el.getBoundingClientRect();
- if(W<520){const bol=L.map(l=>[l.l?l.r.right-44:l.r.left,l.r.top,l.l?l.r.right:l.r.left+44,l.r.bottom,l]),raak=(a,b)=>a[0]<b[2]&&b[0]<a[2]&&a[1]<b[3]-4&&b[1]<a[3]-4;for(const l of[...L].sort((a,b)=>(b.id===sel)-(a.id===sel))){const r=[l.r.left,l.r.top,l.r.right,l.r.bottom];if(l.id!==sel&&l.uit||R.some(q=>raak(r,q))||bol.some(q=>q[4]!==l&&raak(r,q)))l.sp.hidden=true;else R.push(r)}}}
-function vlieg(x,y,s){cancelAnimationFrame(anim);const a={...v},t0=performance.now(),D=matchMedia('(prefers-reduced-motion:reduce)').matches?1:700;(function f(t){const k=Math.min(1,Math.max(0,(t-t0)/D)),e=k*k*(3-2*k);v.s=Math.exp(Math.log(a.s)*(1-e)+Math.log(s)*e);v.x=a.x+(x-a.x)*e;v.y=a.y+(y-a.y)*e;teken();if(k<1)anim=requestAnimationFrame(f)})(t0)}
-const alles=()=>vlieg(105500,424950,Math.min(kaart.clientWidth/1750,kaart.clientHeight/2150));
-function kies(id,ga=1){sel=id;const l=L.find(l=>l.id===id);for(const q of L)q.el.setAttribute('aria-pressed',q===l);if(ga)vlieg(l.x,l.y,Math.min(kaart.clientWidth,kaart.clientHeight)/420);
- $('#info').innerHTML=`<img id="foto" src="kaart/${l.f}" alt="${l.t}"><h2>${l.t}</h2><div class="adr">${l.a}</div><p>${l.o}</p><a class="go" href="locaties/${l.id}${mob?'-licht':''}.html">Ga naar binnen</a><p class="best">${S[id]?'Je bent hier al geweest.':'Loop of vlieg rond en pak de hamer als je wilt verbouwen.'}</p>`}
-function stand(){const k=L.filter(l=>S[l.id]).length;$('#tt').textContent=`${k} van ${L.length}`;$('#balk i').style.width=k/L.length*100+'%';L.forEach((l,i)=>{l.el.className='punt'+(S[l.id]?' klaar':'');l.ic.textContent=S[l.id]?'✓':i+1});teken()}
-for(const l of L){l.el=document.createElement('button');l.ic=document.createElement('i');l.sp=document.createElement('span');l.el.append(l.ic,l.sp);if(l.u)l.sp.style.cssText='position:relative;top:-22px';l.el.onclick=()=>kies(l.id);$('#punten').append(l.el)}
-const pt=new Map();let af=0;kaart.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;kaart.setPointerCapture(e.pointerId);pt.set(e.pointerId,[e.clientX,e.clientY]);cancelAnimationFrame(anim);kaart.classList.add('sleep');af=0});
-kaart.addEventListener('pointermove',e=>{const o=pt.get(e.pointerId);if(!o)return;const n=[e.clientX,e.clientY];if(pt.size===1){v.x-=(n[0]-o[0])/v.s;v.y+=(n[1]-o[1])/v.s}pt.set(e.pointerId,n);if(pt.size===2){const[a,b]=[...pt.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(af)v.s*=d/af;af=d}teken()});
-for(const k of['pointerup','pointercancel'])kaart.addEventListener(k,e=>{pt.delete(e.pointerId);af=0;if(!pt.size)kaart.classList.remove('sleep')});
-kaart.addEventListener('wheel',e=>{e.preventDefault();cancelAnimationFrame(anim);const r=kaart.getBoundingClientRect(),a=e.clientX-r.left-r.width/2,b=e.clientY-r.top-r.height/2,o=v.s;v.s*=Math.exp(-e.deltaY*.0015);beperk();v.x+=a/o-a/v.s;v.y-=b/o-b/v.s;teken()},{passive:false});
-$('#zoom').onclick=e=>{const z=e.target.dataset.z;if(z==='0')alles();else if(z)vlieg(v.x,v.y,v.s*z)};
-$('#wis').onclick=()=>{if($('#wis').dataset.ja){S={};bewaar();$('#wis').textContent='Bezochte locaties wissen';delete $('#wis').dataset.ja;stand();kies(sel,0)}else{$('#wis').dataset.ja=1;$('#wis').textContent='Zeker weten? Klik nog een keer om alles te wissen'}};
-addEventListener('resize',teken);addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
-stand();const h=location.hash.slice(1),b=L.find(l=>l.id===h);v.s=Math.min(kaart.clientWidth/1750,kaart.clientHeight/2150);v.x=105500;v.y=424950;kies(b?b.id:'kromhout',0);teken();
+const px2=l=>[(l.x-v.x)*v.s+kaart.clientWidth/2,(v.y-l.y)*v.s+kaart.clientHeight/2];
+/* ---------- 3D-kaart: camera kijkt vanaf afstand d naar punt x,y; w = kijkrichting, t = hoek met de grond ---------- */
+const CX=105400,CY=425000,R=1150,c={x:0,y:60,d:1900,w:Math.PI/2,t:.85},PM=new Float32Array(16);let oog=[0,0,0],as=null,gl=null,puls=0,vuil=true;
+const FOV=Math.tan(.36);
+function camera(){c.d=Math.min(3600,Math.max(70,c.d));c.t=Math.min(1.5,Math.max(.22,c.t));c.x=Math.min(R,Math.max(-R,c.x));c.y=Math.min(R,Math.max(-R,c.y));
+ const C=Math.cos(c.t),S=Math.sin(c.t),a=Math.cos(c.w),b=Math.sin(c.w),f=[C*a,C*b,-S],r=[b,-a,0],u=[S*a,S*b,C];oog=[c.x-f[0]*c.d,c.y-f[1]*c.d,8-f[2]*c.d];as={f,r,u};
+ const W=kaart.clientWidth,H=kaart.clientHeight,k=1/FOV,sx=H>W?k:k*H/W,sy=H>W?k*W/H:k,n=Math.max(4,c.d*.08),F=c.d+4200,D=q=>-(q[0]*oog[0]+q[1]*oog[1]+q[2]*oog[2]),P=(F+n)/(F-n),Q=-2*F*n/(F-n);
+ for(let i=0;i<3;i++){PM[i*4]=r[i]*sx;PM[i*4+1]=u[i]*sy;PM[i*4+2]=f[i]*P;PM[i*4+3]=f[i]}PM[12]=D(r)*sx;PM[13]=D(u)*sy;PM[14]=D(f)*P+Q;PM[15]=D(f);as.sx=sx;as.sy=sy}
+const px3=(x,y,z)=>{const q=i=>PM[i]*x+PM[4+i]*y+PM[8+i]*z+PM[12+i],w=q(3);return w<1?null:[(q(0)/w*.5+.5)*kaart.clientWidth,(.5-q(1)/w*.5)*kaart.clientHeight]};
+/* punt op de grond onder een schermpunt */
+const grond=(a,b)=>{const e=(a/kaart.clientWidth*2-1)/as.sx,g=(1-b/kaart.clientHeight*2)/as.sy,q=[0,1,2].map(i=>as.f[i]+as.r[i]*e+as.u[i]*g);if(q[2]>-.03)return null;const k=-oog[2]/q[2];return[oog[0]+q[0]*k,oog[1]+q[1]*k]};
+async function laad3(){gl=cv.getContext('webgl2',{antialias:true,alpha:false,powerPreference:'high-performance'});if(!gl)throw Error('geen WebGL2');
+ const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,'#version 300 es\nprecision highp float;\n'+s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));return o};
+ const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,`layout(location=0)in vec3 p;layout(location=1)in vec2 k;uniform mat4 uM;uniform float uS;out vec3 w;flat out float toon,loc;
+void main(){w=p*.05;toon=k.x;loc=k.y;gl_Position=uM*vec4(w,1.);bool eigen=loc>100.&&loc<254.;if(eigen&&loc!=uS||!eigen&&loc==7.&&uS==102.)gl_Position=vec4(2.,2.,2.,1.);}`));
+ gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`in vec3 w;flat in float toon,loc;uniform float uS,uP;uniform vec3 uO;uniform sampler2D uF;out vec4 o;
+void main(){vec2 uv=vec2(w.x+1150.,1150.-w.y)/2300.;vec3 f=texture(uF,uv).rgb,c;float kies=uS>0.?1.:0.;bool aan=loc>.5&&(loc==uS||loc==6.&&uS==101.);
+ if(loc>254.5){c=f*.86;c=mix(c,vec3(.11,.13,.13),smoothstep(1000.,1150.,max(abs(w.x),abs(w.y))));c*=1.-.3*kies;o=vec4(c,1.);return;}
+ vec3 n=normalize(cross(dFdx(w),dFdy(w)));if(dot(n,uO-w)<0.)n=-n;float li=.62+.5*max(0.,dot(n,normalize(vec3(-.45,-.6,.66))));
+ if(toon<200.5){if(n.z>.3)c=f*1.06*(.55+.5*li);else{float q=toon/190.;c=q<.55?mix(vec3(.50,.29,.22),vec3(.62,.40,.30),q/.55):q<.8?vec3(.72,.67,.58):vec3(.45,.40,.37);
+  vec2 g=vec2(dot(w.xy,normalize(vec2(-n.y,n.x)))/2.3,w.z/3.1),h=fract(g),d=fwidth(g);float ver=1.-smoothstep(.25,.6,max(d.x,d.y));float r=smoothstep(.27,.27+d.x,h.x)*(1.-smoothstep(.73-d.x,.73,h.x))*smoothstep(.28,.28+d.y,h.y)*(1.-smoothstep(.82-d.y,.82,h.y));
+  c=mix(c,vec3(.17,.20,.23),r*ver*.75*step(.4,w.z)+.12*(1.-ver));c*=li*(.72+.28*smoothstep(0.,7.,w.z));}}
+ else{c=toon<201.5?vec3(.78,.71,.58):toon<202.5?vec3(.25,.29,.34):toon<203.5?vec3(.60,.38,.29):toon<204.5?vec3(.90,.88,.82):toon<205.5?vec3(.86,.66,.22):toon<206.5?vec3(.55,.55,.53):vec3(.14,.16,.17);c*=li;}
+ if(aan){float l=dot(c,vec3(.33));c=mix(c,vec3(1.,.70,.16)*(.45+l*1.15),.72)+vec3(.35,.22,.02)*uP;}else c*=1.-.38*kies;
+ o=vec4(mix(c,vec3(.55,.61,.66),.55*smoothstep(1800.,4200.,distance(w,uO))),1.);}`));
+ gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(pr));gl.useProgram(pr);const u={};for(const n of['uM','uS','uP','uO','uF'])u[n]=gl.getUniformLocation(pr,n);
+ const haal=async f=>{const r=await fetch(f);if(!r.ok)throw Error(f+' '+r.status);return r},[ruw,foto]=await Promise.all([haal(mob?'kaart/stad3d-licht.gz':'kaart/stad3d.gz').then(async r=>{const b=await r.blob(),k=new Uint8Array(await b.slice(0,2).arrayBuffer());return new Response(k[0]===31&&k[1]===139?b.stream().pipeThrough(new DecompressionStream('gzip')):b).arrayBuffer()}),haal(mob?'kaart/grond3d-licht.jpg':'kaart/grond3d.jpg').then(r=>r.blob()).then(b=>createImageBitmap(b))]);
+ const B=new Uint8Array(ruw),[nv,ni]=new Uint32Array(ruw.slice(0,8));let o=8;const som=(n,A)=>{let s=0;for(let i=0;i<n;i++){s+=(B[o+i]|B[o+n+i]<<8)<<16>>16;A(i,s)}o+=2*n};
+ const V=new ArrayBuffer((nv+4)*8),P=new Int16Array(V),Q=new Uint8Array(V),I=new Uint32Array(ni+6);for(let k=0;k<3;k++)som(nv,(i,s)=>{P[i*4+k]=s});
+ for(let i=0;i<nv;i++){Q[i*8+6]=B[o+i];Q[i*8+7]=B[o+nv+i]}o+=2*nv;som(ni,(i,s)=>{I[i]=s});
+ const top=new Map();for(let i=0;i<nv;i++){const g=Q[i*8+7];if(g){const z=P[i*4+2]*.05;if(!(top.get(g)>z))top.set(g,z)}}for(const l of L)if(top.has(l.g))l.z=top.get(l.g);
+ [[-R,-R],[R,-R],[R,R],[-R,R]].forEach(([x,y],i)=>{const j=nv+i;P[j*4]=x*20;P[j*4+1]=y*20;P[j*4+2]=0;Q[j*8+7]=255});I.set([nv,nv+1,nv+2,nv,nv+2,nv+3],ni);
+ gl.bindVertexArray(gl.createVertexArray());gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,V,gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.SHORT,false,8,0);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,2,gl.UNSIGNED_BYTE,false,8,6);
+ gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,I,gl.STATIC_DRAW);
+ gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB8,gl.RGB,gl.UNSIGNED_BYTE,foto);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);for(const q of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,q,gl.CLAMP_TO_EDGE);const an=gl.getExtension('EXT_texture_filter_anisotropic');if(an)gl.texParameterf(gl.TEXTURE_2D,an.TEXTURE_MAX_ANISOTROPY_EXT,8);
+ gl.enable(gl.DEPTH_TEST);gl.clearColor(.11,.13,.13,1);
+ gl.teken=()=>{const r=Math.min(devicePixelRatio||1,mob?1.75:2),W=Math.round(kaart.clientWidth*r),H=Math.round(kaart.clientHeight*r);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}gl.viewport(0,0,W,H);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniformMatrix4fv(u.uM,false,PM);gl.uniform3f(u.uO,...oog);gl.uniform1i(u.uF,0);gl.uniform1f(u.uS,sel?L.find(l=>l.id===sel).g:0);gl.uniform1f(u.uP,puls);gl.drawElements(gl.TRIANGLES,ni+6,gl.UNSIGNED_INT,0)};
+ klaar3=true}
+/* ---------- tekenen: alleen als er iets verandert ---------- */
+const meet=()=>{const r=kaart.getBoundingClientRect();balk=[...document.querySelectorAll('#zoom button:not([hidden])')].map(b=>{const q=b.getBoundingClientRect();return[q.left-r.left-6,q.top-r.top-6,q.right-r.left+6,q.bottom-r.top+4]})};
+const teken=()=>{if(!vuil){vuil=true;requestAnimationFrame(echt)}};
+function echt(){vuil=false;const W=kaart.clientWidth,H=kaart.clientHeight;if(d3){camera();if(klaar3)gl.teken()}else{beperk();for(const[q,x,y,r]of IM)$(q).style.transform=`translate(${(x-v.x)*v.s+W/2}px,${(v.y-y)*v.s+H/2}px) scale(${r*v.s})`}
+ const O=[...L].sort((a,b)=>(b.id===sel)-(a.id===sel)),bol=[],m=innerWidth<=820?13:18,vol=[...balk],raak=(a,b)=>a[0]<b[2]&&b[0]<a[2]&&a[1]<b[3]&&b[1]<a[3];
+ for(const l of L){const q=d3?px3(l.x-CX,l.y-CY,(l.ab==='b'&&l.id!==sel?L[L.indexOf(l)-1].z:l.z)+7):px2(l);l.uit=!q||q[0]<8||q[1]<8||q[0]>W-8||q[1]>H-8||balk.some(r=>q[0]<r[2]+18&&q[1]<r[3]+18);l.el.hidden=l.uit;if(l.uit)continue;l.p=[q[0]+(l.ab==='a'?1-m:l.ab==='b'?m-1:0),q[1]-(d3&&l.id===sel?m:0)];bol.push([l.p[0]-m,l.p[1]-m,l.p[0]+m,l.p[1]+m,l])}
+ for(const l of O){if(l.uit)continue;const[a,b]=l.p;l.el.style.transform=`translate(${a}px,${b}px)`;let hoe=null;for(const li of[0,1]){const r=li?[a-m-8-l.br,b-9,a-m-4,b+9]:[a+m+4,b-9,a+m+8+l.br,b+9];if(r[0]<2||r[2]>W-2||vol.some(q=>raak(r,q))||bol.some(q=>q[4]!==l&&raak(r,q)))continue;hoe=li;vol.push(r);break}
+  if(hoe===null&&l.id===sel){hoe=a>W/2?1:0;vol.push(hoe?[a-m-8-l.br,b-9,a-m-4,b+9]:[a+m+4,b-9,a+m+8+l.br,b+9])}l.sp.hidden=hoe===null;l.el.classList.toggle('l',hoe===1)}}
+const zacht=(D,stap,einde)=>{cancelAnimationFrame(anim);const t0=performance.now();if(RM)D=1;(function f(t){const k=Math.min(1,Math.max(0,(t-t0)/D));stap(k*k*(3-2*k),k);vuil=true;echt();if(k<1)anim=requestAnimationFrame(f);else einde&&einde()})(t0)};
+function vlieg2(x,y,s){const a={...v};zacht(700,e=>{v.s=Math.exp(Math.log(a.s)*(1-e)+Math.log(s)*e);v.x=a.x+(x-a.x)*e;v.y=a.y+(y-a.y)*e})}
+/* het gekozen gebouw knippert twee keer en blijft dan oplichten */
+const gloei=()=>{if(!RM&&klaar3&&d3)zacht(1500,(e,k)=>{puls=.5-.5*Math.cos(k*Math.PI*4)},()=>{puls=0})};
+function vlieg3(x,y,d,w,t,D=1100,na){const a={...c},dw=((w-a.w)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI,ver=Math.hypot(x-a.x,y-a.y);zacht(D,(e,k)=>{c.x=a.x+(x-a.x)*e;c.y=a.y+(y-a.y)*e;c.d=Math.exp(Math.log(a.d)*(1-e)+Math.log(d)*e)+Math.sin(k*Math.PI)*Math.min(260,ver*.35);c.w=a.w+dw*e;c.t=a.t+(t-a.t)*e},na)}
+const smal=()=>Math.max(1,kaart.clientHeight/kaart.clientWidth*.8);
+/* stand waarbij alle gebouwen in beeld zijn */
+function past(){const o={...c},W=kaart.clientWidth,H=kaart.clientHeight,b=Math.max(0,...balk.map(q=>q[3])),l=34,t=Math.min(b+24,H*.3),B=H-(innerWidth<=820?46:40);Object.assign(c,{x:20,y:40,d:2600,w:Math.PI/2,t:.95});for(let i=0;i<25;i++){camera();const P=L.map(q=>px3(q.x-CX,q.y-CY,Math.min(q.z,60)+7)).filter(Boolean),X=P.map(p=>p[0]),Y=P.map(p=>p[1]),x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y),k=Math.max((x1-x0)/(W-2*l),(y1-y0)/(B-t)),g=grond((x0+x1)/2,(y0+y1)/2+H/2-(t+B)/2);if(g){c.x+=(g[0]-c.x)*.7;c.y+=(g[1]-c.y)*.7}c.d*=1+(k-1)*.7}const n={...c};Object.assign(c,o);return n}
+const heel=()=>d3?(n=>vlieg3(n.x,n.y,n.d,n.w,n.t))(past()):vlieg2(105400,425000,Math.min(kaart.clientWidth/1750,kaart.clientHeight/2050));
+const naar=l=>d3?vlieg3(l.x-CX,l.y-CY,Math.max(210,l.z*5.2)*smal(),l.k*Math.PI/180,l.z>50?.5:.62,1100,gloei):vlieg2(l.x,l.y,Math.min(kaart.clientWidth,kaart.clientHeight)/420);
+function kies(id,ga=1){if(id===sel&&ga===1&&!d3)ga=2;sel=id;for(const q of L){const a=q.id===id;q.el.setAttribute('aria-pressed',a);q.li.className=a?'open':'';q.kn.setAttribute('aria-expanded',a);q.li.querySelector('.info')?.remove();if(a){const e=document.createElement('div');e.className='info';e.innerHTML=`<img src="kaart/${q.f}" alt="">${q.t===q.n?'':`<b>${q.t}</b>`}<div class="adr">${q.a}</div><p>${q.o}</p><a class="go" href="locaties/${q.h||q.id}${mob?'-licht':''}.html${q.hash||''}">Ga naar binnen</a>`;q.li.append(e);q.li.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'});if(ga)naar(q)}}
+ history.replaceState(null,'',location.pathname+location.search+(id?'#'+id:''));teken()}
+for(const l of L){l.el=document.createElement('button');l.el.className='punt';l.ic=document.createElement('i');l.sp=document.createElement('span');l.ic.textContent=l.nr;l.sp.textContent=l.n;l.el.append(l.ic,l.sp);l.el.setAttribute('aria-label',l.nr+' '+l.n);l.el.onclick=()=>kies(l.id);$('#punten').append(l.el);l.br=l.sp.offsetWidth;
+ l.li=document.createElement('li');l.kn=document.createElement('button');l.kn.className='naam';const b=document.createElement('b');b.textContent=l.nr;l.kn.append(b,l.n);l.kn.onclick=()=>kies(sel===l.id?null:l.id);l.li.append(l.kn);$('#lijst').append(l.li)}
+/* ---------- bediening: slepen verschuift, rechts slepen of twee vingers draait en kantelt ---------- */
+const pt=new Map();let af=0,ho=0,stil=0,anker=null;const plek=e=>{const r=kaart.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+kaart.addEventListener('contextmenu',e=>e.preventDefault());
+kaart.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;kaart.setPointerCapture(e.pointerId);pt.set(e.pointerId,plek(e));cancelAnimationFrame(anim);puls=0;kaart.classList.add('sleep');af=0;stil=pt.size===1?0:99;anker=d3&&pt.size===1?grond(...plek(e)):null});
+kaart.addEventListener('pointermove',e=>{const o=pt.get(e.pointerId);if(!o)return;const n=plek(e),dx=n[0]-o[0],dy=n[1]-o[1];stil+=Math.hypot(dx,dy);pt.set(e.pointerId,n);
+ if(pt.size===1){if(!d3){v.x-=dx/v.s;v.y+=dy/v.s}else if(e.buttons&2||e.shiftKey||e.ctrlKey){c.w+=dx*.006;c.t+=dy*.005}else{camera();const q=grond(...n);if(q&&anker){const l=Math.hypot(anker[0]-q[0],anker[1]-q[1]),m=Math.min(1,c.d*.25/(l||1));c.x+=(anker[0]-q[0])*m;c.y+=(anker[1]-q[1])*m}}}
+ else if(pt.size===2){const[a,b]=[...pt.values()],D=Math.hypot(a[0]-b[0],a[1]-b[1]),h=Math.atan2(a[1]-b[1],a[0]-b[0]);if(af){if(d3){c.d*=af/D;let q=h-ho;q=Math.atan2(Math.sin(q),Math.cos(q));c.w+=q;c.t+=dy*.0025}else{v.s*=D/af;v.x-=dx/2/v.s;v.y+=dy/2/v.s}}af=D;ho=h}teken()});
+for(const k of['pointerup','pointercancel'])kaart.addEventListener(k,e=>{if(!pt.delete(e.pointerId))return;af=0;anker=null;if(pt.size===1&&d3){camera();anker=grond(...[...pt.values()][0])}if(pt.size)return;kaart.classList.remove('sleep');
+ if(k==='pointerup'&&stil<6&&e.button===0){const n=plek(e);let b=null,m=d3?34:0;for(const l of L){if(l.ab==='b'||!d3)continue;const q=px3(l.x-CX,l.y-CY,l.z*.4);if(!q)continue;const s=Math.hypot(q[0]-n[0],q[1]-n[1]),g=Math.max(34,Math.min(90,l.z*2.2*kaart.clientHeight/c.d));if(s<g&&(b===null||s<m)){b=l;m=s}}if(b)kies(b.id)}});
+kaart.addEventListener('wheel',e=>{e.preventDefault();cancelAnimationFrame(anim);const n=plek(e),k=Math.exp(-e.deltaY*(e.deltaMode?.05:.0015));if(d3){camera();const q=grond(...n),o=c.d;c.d/=k;camera();const s=1-c.d/o;if(q){c.x+=(q[0]-c.x)*s;c.y+=(q[1]-c.y)*s}}else{const a=n[0]-kaart.clientWidth/2,b=n[1]-kaart.clientHeight/2,o=v.s;v.s*=k;beperk();v.x+=a/o-a/v.s;v.y-=b/o-b/v.s}teken()},{passive:false});
+$('#zoom').onclick=e=>{const{z,r}=e.target.dataset;if(r)return vlieg3(c.x,c.y,c.d,c.w+r*Math.PI/4,c.t,450);if(z==='0')heel();else if(z)d3?vlieg3(c.x,c.y,c.d/z,c.w,c.t,350):vlieg2(v.x,v.y,v.s*z)};
+function modus(a){d3=a;cv.hidden=!a;$('#plat').hidden=a;$('#laad').hidden=!a||klaar3;for(const b of document.querySelectorAll('.d3'))b.hidden=!a;$('#wissel').textContent=a?'Platte kaart':'3D-kaart';meet();if(!a)for(const i of document.querySelectorAll('#plat img'))if(!i.src)i.src=i.dataset.src}
+$('#wissel').onclick=()=>{cancelAnimationFrame(anim);if(d3){v.x=c.x+CX;v.y=c.y+CY;v.s=kaart.clientHeight/c.d*.95}else{c.x=v.x-CX;c.y=v.y-CY;c.d=kaart.clientHeight/v.s*.95}modus(!d3);teken()};
+cv.addEventListener('webglcontextlost',e=>{e.preventDefault();klaar3=false;modus(false);$('#wissel').hidden=true;teken()});
+addEventListener('resize',()=>{meet();teken()});
+vuil=false;v.s=Math.min(kaart.clientWidth/1750,kaart.clientHeight/2050);
+try{localStorage.removeItem('dordt-bezocht')}catch(e){}
+const h=location.hash.replace(/^#(b=)?/,''),begin=L.find(l=>l.id===h);modus(true);Object.assign(c,past());if(begin)kies(begin.id,0);teken();
+laad3().then(()=>{$('#laad').hidden=true;teken();if(begin)naar(begin)}).catch(e=>{console.error(e);modus(false);$('#wissel').hidden=true;if(begin)naar(begin);teken()});
 </script></body></html>
