@@ -49,9 +49,13 @@ const L=[
 {id:'vredenburg',n:'Vredenburg',t:'Pakhuis Vredenburg',a:'Bomkade 14',x:104650,y:425284,f:'vredenburg.jpg',o:'Pakhuis tussen twee havens, met luiken, vijf vloeren boven elkaar en een zware kap.',k:221},
 {id:'beverschaap',n:'Huis Beverschaap',t:'Huis Beverschaap',a:'Korte Engelenburgerkade 18',x:104890,y:425455,f:'beverschaap.jpg',o:'Patriciërshuis met een bever en een schaap in de gevel, een souterrain aan de haven en trappen tot op de zolder.',k:39},
 {id:'depauw',n:'De Pauw',t:'De Pauw',a:'Voorstraat 259',x:105463,y:425466,f:'depauw.jpg',o:'Oud huis met trapgevel en grote winkelpui, met een gelagkamer, entresol en spiltrappen tot de zolder.',k:115},
-{id:'station',n:'Station',t:'Station Dordrecht',a:'Stationsplein 1',x:105383,y:424568,f:'station.jpg',o:'Stationsgebouw uit 1872, met vestibule, wachtkamers en restauratie zoals op de oude plattegrond.',k:259}];
+{id:'station',n:'Station',t:'Station Dordrecht',a:'Stationsplein 1',x:105383,y:424568,f:'station.jpg',o:'Stationsgebouw uit 1872, met vestibule, wachtkamers en restauratie zoals op de oude plattegrond.',k:259},
+{id:'ziekenhuis',n:'Gemeenteziekenhuis',t:'Gemeenteziekenhuis 1877 (verdwenen)',a:'Beverwijcksplein',x:105262,y:424869,f:'ziekenhuis.jpg',o:'Ziekenhuis uit 1877 met lange gangen, ziekenzalen vol bedden en een trap tot op de zolder. Het is gesloopt; de plaats is bij benadering.',k:166,g:103},
+{id:'prinsenstraat1',n:'Prinsenstraat 1',t:'Prinsenstraat 1',a:'Prinsenstraat 1, hoek Bomkade',x:104752,y:425255,f:'prinsenstraat1.jpg',o:'Hoekhuis aan de Bomkade met luiken en een ronde hoek, van de kelder tot de hoge kap.',k:313},
+{id:'weeshuis',n:'Weeshuis',t:'Weeshuis (verdwenen)',a:'Kromhout',x:105829,y:425260,f:'weeshuis.jpg',o:'Groot weeshuis met eetzalen, slaapzalen, een keuken, een school en een ommuurde tuin met veranda. Het is gesloopt; de plaats is bij benadering.',k:332,g:105},
+{id:'badhuis',n:'Volksbadhuis',t:'Volksbadhuis 1922 (verdwenen)',a:'Goeverneurstraat',x:105051,y:423980,f:'badhuis.jpg',o:'Badhuis met een ronde badzaal onder een koepel en badcellen rondom. Het is gesloopt.',k:50,g:104}];
 /* volgorde van de gebouwen in kaart/stad3d.gz (spel-omzetter/kaart3d/maak3d.py) */
-const G3='raadtsingel31 julianakerk kromhout hendrikstraat reewegoost grotekerk stadhuis onbeschaamde swartsenborch groothoofdspoort meevat augustijnenkerk waalsekerk grotekerksplein4 vredenburg beverschaap depauw station'.split(' ');
+const G3='raadtsingel31 julianakerk kromhout hendrikstraat reewegoost grotekerk stadhuis onbeschaamde swartsenborch groothoofdspoort meevat augustijnenkerk waalsekerk grotekerksplein4 vredenburg beverschaap depauw station prinsenstraat1'.split(' ');
 const $=s=>document.querySelector(s),kaart=$('#kaart'),cv=$('#gl'),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const mob=navigator.maxTouchPoints>0&&!matchMedia('(any-pointer:fine)').matches;
 let nr=0;for(const l of L){if(l.ab!=='b')nr++;l.nr=nr+(l.ab||'');l.g??=G3.indexOf(l.id)+1;l.z=18}
@@ -74,7 +78,7 @@ const grond=(a,b)=>{const e=(a/kaart.clientWidth*2-1)/as.sx,g=(1-b/kaart.clientH
 async function laad3(){gl=cv.getContext('webgl2',{antialias:true,alpha:false,powerPreference:'high-performance'});if(!gl)throw Error('geen WebGL2');
  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,'#version 300 es\nprecision highp float;\n'+s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));return o};
  const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,`layout(location=0)in vec3 p;layout(location=1)in vec2 k;uniform mat4 uM;uniform float uS;out vec3 w;flat out float toon,loc;
-void main(){w=p*.05;toon=k.x;loc=k.y;gl_Position=uM*vec4(w,1.);bool eigen=loc>100.&&loc<254.;if(eigen&&loc!=uS||!eigen&&loc==7.&&uS==102.)gl_Position=vec4(2.,2.,2.,1.);}`));
+void main(){w=p*.05;toon=k.x;loc=k.y;gl_Position=uM*vec4(w,1.);bool eigen=loc>100.&&loc<200.;if(eigen&&loc!=uS||!eigen&&(loc==7.&&uS==102.||uS>102.&&loc==uS+100.))gl_Position=vec4(2.,2.,2.,1.);}`));
  gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`in vec3 w;flat in float toon,loc;uniform float uS,uP;uniform vec3 uO;uniform sampler2D uF;out vec4 o;
 void main(){vec2 uv=vec2(w.x+1150.,1150.-w.y)/2300.;vec3 f=texture(uF,uv).rgb,c;float kies=uS>0.?1.:0.;bool aan=loc>.5&&(loc==uS||loc==6.&&uS==101.);
  if(loc>254.5){c=f*.86;c=mix(c,vec3(.11,.13,.13),smoothstep(1000.,1150.,max(abs(w.x),abs(w.y))));c*=1.-.3*kies;o=vec4(c,1.);return;}
