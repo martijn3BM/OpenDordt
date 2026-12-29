@@ -23,7 +23,7 @@ button,.go{font:700 17px "Segoe UI",system-ui,sans-serif;border:0;border-radius:
 @media(max-height:480px) and (min-width:560px){#app{grid-template-columns:1fr 320px;grid-template-rows:1fr}#zij{padding:14px 18px}#foto{display:none}h1{font-size:23px}}
 @media(prefers-reduced-motion:reduce){#balk i{transition:none}}
 </style></head><body><div id="app">
-<div id="kaart"><img id="wijd" src="kaart/wijd.jpg" alt=""><img id="stad" src="kaart/stad.jpg" alt=""><img id="jel" src="kaart/luchtjelier.jpg" alt=""><img id="rij" src="kaart/luchtrijks.jpg" alt=""><img id="ree" src="kaart/luchtreeweg.jpg" alt=""><img id="wij" src="kaart/luchtwijnstraat.jpg" alt=""><div id="punten"></div>
+<div id="kaart"><img id="wijd" src="kaart/wijd.jpg" alt=""><img id="stad" src="kaart/stad.jpg" alt=""><img id="rij" src="kaart/luchtrijks.jpg" alt=""><img id="ree" src="kaart/luchtreeweg.jpg" alt=""><img id="wij" src="kaart/luchtwijnstraat.jpg" alt=""><div id="punten"></div>
 <div id="zoom"><button data-z="1.6" aria-label="Inzoomen">+</button><button data-z=".625" aria-label="Uitzoomen">−</button><button data-z="0" aria-label="Hele stad tonen">Alles</button></div><small>Luchtfoto: Beeldmateriaal.nl via PDOK (CC BY 4.0)</small></div>
 <aside id="zij"><h1>Open Dordt<br> Game</h1><div id="tot"><span>Bezochte locaties</span><span id="tt"></span></div><div id="balk"><i></i></div><div id="info" aria-live="polite"></div><button id="wis">Bezochte locaties wissen</button></aside></div>
 <script>
@@ -31,7 +31,6 @@ const L=[
 {id:'raadtsingel31',n:'Raadtsingel 31',t:'Herenhuis Rozenburg',a:'Burgemeester de Raadtsingel 31',x:105636,y:424583,f:'raadtsingel31.jpg',o:'Wit herenhuis met serre en achterbouw, tegenover het spoor.'},
 {id:'julianakerk',n:'Julianakerk',t:'Julianakerk',a:'Mauritsweg 286',x:105203,y:424129,f:'julianakerk.jpg',o:'Zalencomplex met kerkzaal, toren en een groot orgel.'},
 {id:'kromhout',n:'Kerk Kromhout',t:'Kerk aan de Kromhout',a:'Kromhout 149',x:105718,y:425198,f:'kromhout.jpg',o:'Kerk met gewelfd plafond en orgel, ingeklemd tussen de buren.'},
-{id:'jelier',n:'Jelier',t:'Bedrijfspand Jelier',a:'Einsteinstraat 10',x:103235,y:421394,f:'jelier.jpg',o:'Nieuw bedrijfspand met kantoren aan de straat en een hoge hal erachter.'},
 {id:'hendrikstraat',n:'Hendrikstraat 47',t:'Hendrikstraat 47',a:'Hendrikstraat 47',x:105876,y:424206,f:'hendrikstraat.jpg',o:'Hoekpand uit 1910 met atelier, bovenwoning en dakterras.'},
 {id:'reewegoost',n:'Reeweg Oost 63-69',t:'Winkel In de Bogaard',a:'Reeweg Oost 63-69',x:106259,y:424638,f:'reewegoost.jpg',o:'Groentewinkel, kaas en slagerij achter vier trapgevels, met keuken en koelcel.'},
 {id:'rijksstraatweg',n:'Rijksstraatweg 68',t:'Schuren Rijksstraatweg',a:'Rijksstraatweg 68',x:103697,y:420182,f:'rijksstraatweg.jpg',o:'Erf met een woonhuis en grote houten schuren die aan elkaar vast staan.'},
@@ -54,7 +53,7 @@ try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 const m=/^#b=([a-z0-9]+)$/.exec(location.hash);if(m&&L.some(l=>l.id===m[1])){S[m[1]]=1;bewaar();history.replaceState(null,'',location.pathname+location.search+'#'+m[1])}
 function bewaar(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const mob=navigator.maxTouchPoints>0&&!matchMedia('(any-pointer:fine)').matches;
-const IM=[['#wijd',100600,427600,4,4000],['#stad',104200,425600,1,2400],['#jel',103035,421594,.4,1000],['#rij',103497,420382,.4,1000],['#ree',106059,424838,.4,1000],['#wij',104900,426200,.8,1000]];
+const IM=[['#wijd',100600,427600,4,4000],['#stad',104200,425600,1,2400],['#rij',103497,420382,.4,1000],['#ree',106059,424838,.4,1000],['#wij',104900,426200,.8,1000]];
 let v={x:105300,y:424650,s:.4},sel=null,anim=0;
 const beperk=()=>{v.s=Math.min(4,Math.max(Math.max(kaart.clientWidth,kaart.clientHeight)/8000,v.s));const a=kaart.clientWidth/2/v.s,b=kaart.clientHeight/2/v.s;v.x=Math.min(108600-a,Math.max(100600+a,v.x));v.y=Math.min(427600-b,Math.max(419600+b,v.y))};
 const px=(x,y)=>[(x-v.x)*v.s+kaart.clientWidth/2,(v.y-y)*v.s+kaart.clientHeight/2];
