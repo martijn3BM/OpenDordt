@@ -87,7 +87,12 @@ indehen:['h',1630,0,'1630, zo na de restauratie van 1971','BAG, RAD',1971],
 gemaalmijl:['w',1875,1973,'1875, gesloopt in 1973','RAD',1875],
 marktmeester:['w',1868,0,'1868','RAD, BAG',1868],
 hbsoranjepark:['o',1908,0,'1908','RAD, BAG',1909],
-toulonselaan:['h',1896,0,'1896','BAG, RAD',1896]
+toulonselaan:['h',1896,0,'1896','BAG, RAD',1896],
+enavant:['w',1926,2012,'1926, motor sinds 1946, gesloopt na 2012','RAD, binnenvaart.eu',1950],
+brandweerkazerne:['o',1895,1974,'rond 1895 (geschat), kazerne 1929-1973, linkerdeel gesloopt in 1974','RAD, BAG',1970],
+stokholm:['w',1730,0,'1730','BAG, RM',1957],
+politiebureau:['o',1715,0,'1715, verbouwd in 1903, politiebureau tot 1964','BAG, RAD',1944],
+refaja:['o',1917,1974,'ca. 1917, ziekenhuis vanaf 1958, gesloopt in 1974','RAD',1963]
 };
 /* oude ondergronden: kaart/oud<jaar>.webp, hetzelfde vierkant als grond3d.jpg */
 const KT={
