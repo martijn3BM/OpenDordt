@@ -96,7 +96,10 @@ refaja:['o',1917,1974,'ca. 1917, ziekenhuis vanaf 1958, gesloopt in 1974','RAD',
 oslo:['w',1851,0,'1851','Dordrecht Ondergronds, RAD',1957],
 diaconessenhuis:['o',1910,1980,'1910, vleugel van 1931 staat er nog, rest gesloopt in 1980','RAD, BAG',1955],
 hbsmeisjes:['o',1865,0,'1865, school van 1872 tot 1924, schoolvleugel verdwenen','BAG, RAD',1900],
-locloods:['w',1885,1962,'ca. 1885, gesloopt rond 1962','RAD',1900]
+locloods:['w',1885,1962,'ca. 1885, gesloopt rond 1962','RAD',1900],
+huishoudschool:['o',1657,0,'1657, school sinds ca. 1900, verbouwd in 1928', 'BAG, RAD', 1930],
+gesticht:['o',1852,0,'verbouwd 1845-1852, gesticht tot 1898, daarna museum', 'RAD, Rijksmonumentenregister', 1870],
+kunstmin:['o',1889,0,'1889, verbouwd 1938-1940', 'RAD, Rijksmonumentenregister', 1940]
 };
 /* oude ondergronden: kaart/oud<jaar>.webp, hetzelfde vierkant als grond3d.jpg */
 const KT={
