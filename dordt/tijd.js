@@ -69,7 +69,18 @@ huisvangijn:['h',1729,0,'1729','RM',0],
 kromhout95:['o',1900,0,'ca. 1900, zo rond 1955','BAG, RAD',1955],
 hollandwijnstraat:['w',1896,0,'1896, zo rond 1932','RM, RAD',1932],
 hotelnab:['w',1911,0,'1911, zo rond 1951','GM, RAD',1951],
-postkantoorvisstraat:['o',1874,1986,'1874, gesloopt voor 1986','RAD, BAG',1874]
+postkantoorvisstraat:['o',1874,1986,'1874, gesloopt voor 1986','RAD, BAG',1874],
+kaaspakhuis:['w',1900,0,'ca. 1900','RAD',0],
+lipssmederij:['w',1892,1978,'1892, gesloopt voor 1978','RAD (tekening), BAG',1892],
+gasfabriek:['w',1900,1970,'ca. 1900 tot ca. 1970','RAD',1914],
+ketelhuis:['w',1916,0,'1916 (jaar van de tekening)','RAD',1916],
+watertoren:['w',1882,0,'1882','MIN',1882],
+hofschool:['o',1910,1970,'ca. 1910 tot ca. 1970','RAD',1910],
+mulo:['o',1918,0,'1918','RAD',0],
+manege:['w',1914,1970,'1914 (jaar van de tekening) tot na 1970','RAD',1914],
+museum:['o',1852,0,'1762, verbouwd in 1852, zo in 1939','MIN, RAD',1939],
+slachthuis:['w',1904,1990,'ca. 1904, gesloopt voor 1990','RAD, BAG',1904],
+veiling:['w',1918,2007,'1918 (jaar van de tekening), sloopjaar onbekend','RAD',1918]
 };
 /* oude ondergronden: kaart/oud<jaar>.webp, hetzelfde vierkant als grond3d.jpg */
 const KT={
