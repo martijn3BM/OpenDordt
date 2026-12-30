@@ -80,7 +80,14 @@ mulo:['o',1918,0,'1918','RAD',0],
 manege:['w',1914,2001,'1914 (jaar van de tekening), gesloopt tussen 1970 en 2001','RAD, BAG',1914],
 museum:['o',1852,0,'1762, verbouwd in 1852, zo in 1939','MIN, RAD',1939],
 slachthuis:['w',1904,1990,'ca. 1904, gesloopt voor 1990','RAD, BAG',1904],
-veiling:['w',1918,1959,'1918 (jaar van de tekening), plek is leeg op de kaart van 1959','RAD',1918]
+veiling:['w',1918,1959,'1918 (jaar van de tekening), plek is leeg op de kaart van 1959','RAD',1918],
+gymnasium:['o',1880,1988,'1880, gesloopt in mei 1988','RAD',1880],
+twentschebank:['w',1905,0,'1905, zo na de uitbreiding van 1916','BAG, RAD',1916],
+indehen:['h',1630,0,'1630, zo na de restauratie van 1971','BAG, RAD',1971],
+gemaalmijl:['w',1875,1973,'1875, gesloopt in 1973','RAD',1875],
+marktmeester:['w',1868,0,'1868','RAD, BAG',1868],
+hbsoranjepark:['o',1908,0,'1908','RAD, BAG',1909],
+toulonselaan:['h',1896,0,'1896','BAG, RAD',1896]
 };
 /* oude ondergronden: kaart/oud<jaar>.webp, hetzelfde vierkant als grond3d.jpg */
 const KT={
