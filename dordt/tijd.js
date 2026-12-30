@@ -99,7 +99,14 @@ hbsmeisjes:['o',1865,0,'1865, school van 1872 tot 1924, schoolvleugel verdwenen'
 locloods:['w',1885,1962,'ca. 1885, gesloopt rond 1962','RAD',1900],
 huishoudschool:['o',1657,0,'1657, school sinds ca. 1900, verbouwd in 1928', 'BAG, RAD', 1930],
 gesticht:['o',1852,0,'verbouwd 1845-1852, gesticht tot 1898, daarna museum', 'RAD, Rijksmonumentenregister', 1870],
-kunstmin:['o',1889,0,'1889, verbouwd 1938-1940', 'RAD, Rijksmonumentenregister', 1940]
+kunstmin:['o',1889,0,'1889, verbouwd 1938-1940', 'RAD, Rijksmonumentenregister', 1940],
+berckepoort:['h',1500,0,'begin 16e eeuw, uitgebreid in de 17e eeuw', 'RAD, BAG', 1933],
+brouwerijsleutel:['w',1612,0,'1612, brouwerij tot ca. 1968', 'BAG, RAD', 1947],
+lipsfabriek:['w',1910,0,'ca. 1910', 'BAG, RAD', 1917],
+victoria:['w',1910,1983,'voor ca. 1910, gesloopt vanaf 1983', 'RAD', 1925],
+watertorendubbeldam:['w',1916,0,'1916', 'MIN, BAG', 1920],
+demaagd:['w',1762,1918,'1762, gesloopt in 1918 of 1919', 'Molendatabase, RAD', 1900],
+willem2:['w',1841,1934,'1841, gesloopt in 1934', 'Molendatabase, RAD', 1900]
 };
 /* oude ondergronden: kaart/oud<jaar>.webp, hetzelfde vierkant als grond3d.jpg */
 const KT={
