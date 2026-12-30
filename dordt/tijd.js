@@ -106,7 +106,20 @@ lipsfabriek:['w',1910,0,'ca. 1910', 'BAG, RAD', 1917],
 victoria:['w',1910,1983,'voor ca. 1910, gesloopt vanaf 1983', 'RAD', 1925],
 watertorendubbeldam:['w',1916,0,'1916', 'MIN, BAG', 1920],
 demaagd:['w',1762,1918,'1762, gesloopt in 1918 of 1919', 'Molendatabase, RAD', 1900],
-willem2:['w',1841,1934,'1841, gesloopt in 1934', 'Molendatabase, RAD', 1900]
+willem2:['w',1841,1934,'1841, gesloopt in 1934', 'Molendatabase, RAD', 1900],
+muntpoort:['o',1555,0,'poort 1555, huizen later', 'dordtsemonumenten.nl, RAD', 1986],
+pennbauduin:['w',1964,1982,'ca. 1964, complex gesloopt vanaf 1982', 'RAD', 1967],
+nagtegaal:['w',1752,1930,'1752 als zaagmolen, grotendeels gesloopt in 1930', 'Molendatabase, RAD', 1925],
+deduinen:['w',1681,1910,'ca. 1681, gesloopt ca. 1910', 'Molendatabase, RAD', 1900],
+vlasbloem:['w',1855,1918,'1854-1855, gesloopt tussen 1917 en 1934', 'Molendatabase, RAD', 1910],
+arendmaartenshof:['h',1625,0,'1625', 'RAD, BAG', 1908],
+gerechtsgebouw:['o',1825,0,'oudere doelen, gevel 1825, rechtbank sinds 1838', 'rechtspraak.nl, RAD', 1960],
+orangerie:['o',1861,0,'1861', 'MIN', 1885],
+antoniuskerk:['k',1920,0,'1920-1921, architect N. Molenaar sr.', 'RAD, BAG', 1939],
+oudkatholiek:['k',1843,0,'1842-1843, architect G.N. Itz', 'RAD, BAG', 1905],
+muziektent:['o',1900,1954,'ca. 1897-1902, laatste foto 1945-1954', 'RAD', 1905],
+aula:['o',1939,0,'1938-1939, architect A.J. Argelo', 'RAD, BAG', 1939],
+pontonnierskazerne:['o',1700,0,'ca. 1700; loods en bijgebouwen later', 'Rijksmonumentenregister, RAD', 1938]
 };
 /* oude ondergronden: kaart/oud<jaar>.webp, hetzelfde vierkant als grond3d.jpg */
 const KT={
