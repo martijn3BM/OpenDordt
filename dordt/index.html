@@ -92,7 +92,6 @@ const L=[
 {id:'schuitenmakersstraat25',n:'Schuitenmakersstraat 31',t:'Schuitenmakersstraat 31',a:'Schuitenmakersstraat 31',x:105004,y:425304,f:'schuitenmakersstraat25.jpg',o:'Smal huis met een Dordtse trapgevel, met stenen bogen, maaswerk en gebeeldhouwde koppen boven de ramen.',k:172},
 {id:'postkantoor',n:'Postkantoor Bagijnhof',t:'Postkantoor Bagijnhof (verdwenen)',a:'Bagijnhof, hoek Achterom',x:105378,y:425107,f:'postkantoor.jpg',o:'Groot post- en telegraafkantoor uit 1907 met twee torens en een hal met een glazen dak, vanaf eind 1975 gesloopt.',k:227,g:111},
 {id:'huisvangijn',n:'Huis Van Gijn',t:'Huis Van Gijn',a:'Nieuwe Haven 29',x:105108,y:425562,f:'huisvangijn.jpg',o:'Museumhuis uit 1729 met de ingerichte kamers van Simon van Gijn: tapijtzaal, rode salon, bibliotheek en goudleerkamer.',k:131},
-{id:'louterbloemen',n:'Villa Louterbloemen',t:'Villa Louterbloemen (nooit gebouwd)',a:'Mijlweg',x:104005,y:423581,f:'louterbloemen.jpg',o:'Ontwerp van rond 1880 voor een villa met veranda, dakterras en uitkijktoren, dat nooit is gebouwd.',k:177,g:112},
 {id:'kromhout95',n:'Huize Drechtstreek',t:'Huize Drechtstreek',a:'Kromhout 95',x:105791,y:425303,f:'kromhout95.jpg',o:'Tehuis uit de jaren vijftig met slaapzalen, een eetzaal met daklichten en een terras aan het water.',k:150},
 {id:'hollandwijnstraat',n:'Kantoor Holland',t:'Kantoor Holland',a:'Wijnstraat 168',x:105407,y:425477,f:'hollandwijnstraat.jpg',o:'Kantoor van de brandverzekering Holland zoals het in 1932 was, met een glazen dak, een kluis, een vergaderkamer en een archief.',k:330},
 {id:'hotelnab',n:'Hotel NAB',t:'Hotel NAB',a:'Steegoversloot',x:105616,y:425436,f:'hotelnab.jpg',o:'Hotel en café uit 1911 van de aannemersbond, met een biljart, hotelkamers en een grote zaal met toneel. De zaal is later gesloopt.',k:251},
@@ -111,7 +110,7 @@ const px2=l=>[(l.x-v.x)*v.s+kaart.clientWidth/2,(v.y-l.y)*v.s+kaart.clientHeight
 /* ---------- 3D-kaart: camera kijkt vanaf afstand d naar punt x,y; w = kijkrichting, t = hoek met de grond ---------- */
 const CX=105400,CY=425000,R=1150,c={x:0,y:60,d:1900,w:Math.PI/2,t:.85},PM=new Float32Array(16);let oog=[0,0,0],as=null,gl=null,puls=0,vuil=true;
 const FOV=Math.tan(.36);
-/* RV: ook locaties buiten de luchtfoto (Villa Louterbloemen) zijn te bereiken; het overzicht past op de stad zelf */
+/* RV: ook locaties buiten de luchtfoto zijn te bereiken; het overzicht past op de stad zelf */
 const RV=Math.max(R,...L.map(l=>Math.max(Math.abs(l.x-CX),Math.abs(l.y-CY))));
 function camera(){c.d=Math.min(3600,Math.max(70,c.d));c.t=Math.min(1.5,Math.max(.22,c.t));c.x=Math.min(RV,Math.max(-RV,c.x));c.y=Math.min(RV,Math.max(-RV,c.y));
  const C=Math.cos(c.t),S=Math.sin(c.t),a=Math.cos(c.w),b=Math.sin(c.w),f=[C*a,C*b,-S],r=[b,-a,0],u=[S*a,S*b,C];oog=[c.x-f[0]*c.d,c.y-f[1]*c.d,8-f[2]*c.d];as={f,r,u};
@@ -135,7 +134,7 @@ void main(){vec2 uv=vec2(w.x+1150.,1150.-w.y)/2300.;vec3 f=texture(uF,uv).rgb,c;
  if(aan){float l=dot(c,vec3(.33));c=mix(c,vec3(1.,.70,.16)*(.45+l*1.15),.72)+vec3(.35,.22,.02)*uP;}else c*=1.-.38*kies;
  o=vec4(mix(c,vec3(.55,.61,.66),.55*smoothstep(1800.,4200.,distance(w,uO))),1.);}`));
  gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(pr));gl.useProgram(pr);const u={};for(const n of['uM','uS','uP','uO','uF'])u[n]=gl.getUniformLocation(pr,n);
- const haal=async f=>{const r=await fetch(f);if(!r.ok)throw Error(f+' '+r.status);return r},[ruw,foto]=await Promise.all([haal(mob?'kaart/stad3d-licht.gz?v=7':'kaart/stad3d.gz?v=7').then(async r=>{const b=await r.blob(),k=new Uint8Array(await b.slice(0,2).arrayBuffer());return new Response(k[0]===31&&k[1]===139?b.stream().pipeThrough(new DecompressionStream('gzip')):b).arrayBuffer()}),haal(mob?'kaart/grond3d-licht.jpg':'kaart/grond3d.jpg').then(r=>r.blob()).then(b=>createImageBitmap(b))]);
+ const haal=async f=>{const r=await fetch(f);if(!r.ok)throw Error(f+' '+r.status);return r},[ruw,foto]=await Promise.all([haal(mob?'kaart/stad3d-licht.gz?v=8':'kaart/stad3d.gz?v=8').then(async r=>{const b=await r.blob(),k=new Uint8Array(await b.slice(0,2).arrayBuffer());return new Response(k[0]===31&&k[1]===139?b.stream().pipeThrough(new DecompressionStream('gzip')):b).arrayBuffer()}),haal(mob?'kaart/grond3d-licht.jpg':'kaart/grond3d.jpg').then(r=>r.blob()).then(b=>createImageBitmap(b))]);
  const B=new Uint8Array(ruw),[nv,ni]=new Uint32Array(ruw.slice(0,8));let o=8;const som=(n,A)=>{let s=0;for(let i=0;i<n;i++){s+=(B[o+i]|B[o+n+i]<<8)<<16>>16;A(i,s)}o+=2*n};
  const V=new ArrayBuffer((nv+4)*8),P=new Int16Array(V),Q=new Uint8Array(V),I=new Uint32Array(ni+6);for(let k=0;k<3;k++)som(nv,(i,s)=>{P[i*4+k]=s});
  for(let i=0;i<nv;i++){Q[i*8+6]=B[o+i];Q[i*8+7]=B[o+nv+i]}o+=2*nv;som(ni,(i,s)=>{I[i]=s});
