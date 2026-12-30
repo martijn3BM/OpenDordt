@@ -92,7 +92,11 @@ enavant:['w',1926,2012,'1926, motor sinds 1946, gesloopt na 2012','RAD, binnenva
 brandweerkazerne:['o',1895,1974,'rond 1895 (geschat), kazerne 1929-1973, linkerdeel gesloopt in 1974','RAD, BAG',1970],
 stokholm:['w',1730,0,'1730','BAG, RM',1957],
 politiebureau:['o',1715,0,'1715, verbouwd in 1903, politiebureau tot 1964','BAG, RAD',1944],
-refaja:['o',1917,1974,'ca. 1917, ziekenhuis vanaf 1958, gesloopt in 1974','RAD',1963]
+refaja:['o',1917,1974,'ca. 1917, ziekenhuis vanaf 1958, gesloopt in 1974','RAD',1963],
+oslo:['w',1851,0,'1851','Dordrecht Ondergronds, RAD',1957],
+diaconessenhuis:['o',1910,1980,'1910, vleugel van 1931 staat er nog, rest gesloopt in 1980','RAD, BAG',1955],
+hbsmeisjes:['o',1865,0,'1865, school van 1872 tot 1924, schoolvleugel verdwenen','BAG, RAD',1900],
+locloods:['w',1885,1962,'ca. 1885, gesloopt rond 1962','RAD',1900]
 };
 /* oude ondergronden: kaart/oud<jaar>.webp, hetzelfde vierkant als grond3d.jpg */
 const KT={
