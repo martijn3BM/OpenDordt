@@ -42,7 +42,7 @@ button,.go{font:700 17px "Segoe UI",system-ui,sans-serif;border:0;border-radius:
 <div id="zoom"><button data-z="1.6" aria-label="Inzoomen">+</button><button data-z=".625" aria-label="Uitzoomen">−</button><button class="d3" data-r="-1" aria-label="Kaart linksom draaien">↺</button><button class="d3" data-r="1" aria-label="Kaart rechtsom draaien">↻</button><button class="tk" data-z="0">Hele stad</button><button class="tk" id="wissel">Platte kaart</button></div><div id="tijd" role="group" aria-label="Tijdlijn"><div id="tkop"><b id="tj">Nu</b><span id="tn"></span></div><button id="tv" aria-label="Vorige kaart">‹</button><div id="baan"><div id="streep"></div><div id="merk"></div><input id="schuif" type="range" min="0" max="1000" step="1" value="1000" aria-label="Jaar op de kaart"></div><button id="tw" aria-label="Volgende kaart">›</button><button id="nu">Nu</button><small id="bron"></small></div></div>
 <aside id="zij"><h1>Open Dordt</h1><p style="margin:0 0 12px">Loop door Dordrecht, van nu en van vroeger. Kies een gebouw of schuif door de tijd.</p>
 <input id="zoek" type="search" placeholder="Zoek op naam of straat" aria-label="Zoek op naam of straat" autocomplete="off"><div id="soort" role="group" aria-label="Soort gebouw"></div><div id="orde"><span id="tel" role="status"></span><select id="hoe" aria-label="Volgorde van de lijst"><option value="nr">Op nummer</option><option value="jaar">Op bouwjaar</option><option value="naam">Op naam</option></select></div><ol id="lijst"></ol></aside></div>
-<script src="tijd.js?v=3"></script>
+<script src="tijd.js?v=4"></script>
 <script>
 /* k = kijkrichting van de kaart in graden; ab = zelfde plek, twee versies; g = eigen vorm in stad3d.gz; h = paginanaam als die anders is dan id */
 const L=[
