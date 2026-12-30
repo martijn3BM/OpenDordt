@@ -80,7 +80,7 @@ mulo:['o',1918,0,'1918','RAD',0],
 manege:['w',1914,1970,'1914 (jaar van de tekening) tot na 1970','RAD',1914],
 museum:['o',1852,0,'1762, verbouwd in 1852, zo in 1939','MIN, RAD',1939],
 slachthuis:['w',1904,1990,'ca. 1904, gesloopt voor 1990','RAD, BAG',1904],
-veiling:['w',1918,2007,'1918 (jaar van de tekening), sloopjaar onbekend','RAD',1918]
+veiling:['w',1918,1959,'1918 (jaar van de tekening), plek is leeg op de kaart van 1959','RAD',1918]
 };
 /* oude ondergronden: kaart/oud<jaar>.webp, hetzelfde vierkant als grond3d.jpg */
 const KT={
