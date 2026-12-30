@@ -119,7 +119,10 @@ antoniuskerk:['k',1920,0,'1920-1921, architect N. Molenaar sr.', 'RAD, BAG', 193
 oudkatholiek:['k',1843,0,'1842-1843, architect G.N. Itz', 'RAD, BAG', 1905],
 muziektent:['o',1900,1954,'ca. 1897-1902, laatste foto 1945-1954', 'RAD', 1905],
 aula:['o',1939,0,'1938-1939, architect A.J. Argelo', 'RAD, BAG', 1939],
-pontonnierskazerne:['o',1700,0,'ca. 1700; loods en bijgebouwen later', 'Rijksmonumentenregister, RAD', 1938]
+pontonnierskazerne:['o',1700,0,'ca. 1700; loods en bijgebouwen later', 'Rijksmonumentenregister, RAD', 1938],
+ambachtsschool:['o',1918,0,'1918, school aan de Reeweg Oost', 'BAG, RAD', 1920],
+bellevue:['w',1840,0,'1840, later verbouwd', 'BAG, RAD', 1965],
+hotelponsen:['w',1911,1978,'verbouwd ca. 1911, gesloopt tussen 1975 en 1980', 'RAD', 1930]
 };
 /* oude ondergronden: kaart/oud<jaar>.webp, hetzelfde vierkant als grond3d.jpg */
 const KT={
