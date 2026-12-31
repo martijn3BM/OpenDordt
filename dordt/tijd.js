@@ -156,7 +156,15 @@ lipsmerwede:['h',1920,2017,'1919-1920, gesloopt tussen 2010 en 2018', "RAD 552_3
 landserf:['o',1750,0,'ca. 1750 (BAG: 1795)', 'Geveltekeningen RAD 551_40057 en 551_40058, opmeting 552_160384, Rijksmonument 13492; model naar de tekeningen van rond 1750', 1750],
 vuilpoort:['o',1578,1864,'1578-1864', 'RAD 555_16934, 551_35346, minuutplan 1832; model rond 1864', 1864],
 riedijkspoort:['o',1589,1832,'1589-1832', 'Rapport Dordrecht Ondergronds 161, RAD 551_35371, 551_35374, 551_35376, minuutplan 1832; model rond 1830', 1830],
-villamaria:['w',1881,1959,'ca. 1881, gesloopt in 1959', 'RAD 551_15196 t/m 15199, 551_45012 en sloopfoto 552_324343; plaats naar kadastrale kaart 552_160031; model rond 1890', 1890]
+villamaria:['w',1881,1959,'ca. 1881, gesloopt in 1959', 'RAD 551_15196 t/m 15199, 551_45012 en sloopfoto 552_324343; plaats naar kadastrale kaart 552_160031; model rond 1890', 1890],
+statenzaal:['o',1512,0,'ca. 1512, galerij uit 1586', 'rijksmonument 13436; restauratieplan RAD 951_2163; dendrochronologisch onderzoek kap (1499); model rond 1972', 1972],
+elektriciteitsfabriek:['h',1910,0,'1908-1910, sterk verbouwd en nu deel van het Energiehuis', "RAD 552_260100 en bouwfoto's 552_303549 t/m 303557; Dordrechtsche Courant 21-5-1910; model rond 1910", 1910],
+pennkantoor:['h',1910,1973,'ca. 1910, verdwenen na 1972', 'RAD 552_160242 en 552_190145, foto 554_31020 (23-6-1972); het sloopjaar is geschat; model rond 1910', 1910],
+huisvanbewaring:['o',1864,1984,'1859-1864, gesloopt in 1984', 'Nationaal Archief 3.05.01; RAD 552_130078, 552_160002 en 552_309110 t/m 309116; model rond 1968', 1968],
+kloveniersdoelen:['o',1541,1857,'1541, gesloopt in 1857', 'RAD 551_35476, 551_10305, 551_50113 en 552_260035; model rond 1857', 1857],
+grotekerksplein5:['w',1675,0,'achterhuis 16e eeuw, voorgevel ca. 1675', 'rijksmonument 13416; RAD 552_160411, 552_160412 en 552_330191; model rond 1966', 1966],
+crimpertsalm:['h',1608,0,'1608, In de Steur 17e eeuw', 'gevelsteen RAD 551_30287; foto 552_314764 (1908-1912); model rond 1910', 1910],
+crabbehoff:['w',1913,0,'1913, herbouwd na brand', 'oorkonde RAD 555_14409 (26-6-1913); rijksmonument 13681; model rond 1930', 1930]
 };
 /* oude ondergronden: kaart/oud<jaar>.webp, hetzelfde vierkant als grond3d.jpg */
 const KT={
