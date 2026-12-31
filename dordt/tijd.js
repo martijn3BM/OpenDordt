@@ -149,7 +149,13 @@ pauluskerk:['k',1954,0,'1954', "RAD 552_322566 (in gebruik december 1954), BAG-o
 nieuwapostolisch:['k',1939,0,'1939', 'RAD 555_10443 (in gebruik 3 april 1939), BAG-omtrek en foto 552_309603', 1942],
 engelenburgerbrug:['o',1911,0,'1910-1911; brugwachtershuisje na 1960 gesloopt', 'RAD 554_20030, 551_70294, 552_331769, tekening 552_131065', 1912],
 brugwachterswoning:['w',1910,0,'1910', "Tegelbord in de gevel (RAD 552_720292), foto's 554_32869 en 1186_1310, BAG-omtrek", 1955],
-huistemerwede:['o',1320,0,'14e eeuw, ruïne sinds 1418-1421', "Monumentenregister 14046, AHN, BGT en foto's van de ruïne", 2014]
+huistemerwede:['o',1320,0,'14e eeuw, ruïne sinds 1418-1421', "Monumentenregister 14046, AHN, BGT en foto's van de ruïne", 2014],
+school10:['o',1913,0,'1912-1913', "Bouwtekening RAD 552_260548, foto's 551_10300 en 551_35466, BAG", 1913],
+wolwevershaven38:['w',1721,0,'voorgevel 1721, achtergevel 1742', 'Veerman Bouwhistorie 2015 (bestemmingsplan Wolwevershaven 39), BAG; model rond 1949', 1949],
+lipsmerwede:['h',1920,2017,'1919-1920, gesloopt tussen 2010 en 2018', "RAD 552_303631, 552_303640, 552_315649, luchtfoto's PDOK en Topotijdreis", 1923],
+landserf:['o',1750,0,'ca. 1750 (BAG: 1795)', 'Geveltekeningen RAD 551_40057 en 551_40058, opmeting 552_160384, Rijksmonument 13492; model naar de tekeningen van rond 1750', 1750],
+vuilpoort:['o',1578,1864,'1578-1864', 'RAD 555_16934, 551_35346, minuutplan 1832; model rond 1864', 1864],
+riedijkspoort:['o',1589,1832,'1589-1832', 'Rapport Dordrecht Ondergronds 161, RAD 551_35371, 551_35374, 551_35376, minuutplan 1832; model rond 1830', 1830]
 };
 /* oude ondergronden: kaart/oud<jaar>.webp, hetzelfde vierkant als grond3d.jpg */
 const KT={
