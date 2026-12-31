@@ -138,7 +138,8 @@ noordscheboer:['w',1700,1895,'1700, gesloopt in 1895', 'Molendatabase, RAD', 189
 klokhuys:['o',2008,0,'sinds 2008 klokkenhuis (bouwjaar onbekend)', "Dove's Guide", 2015],
 kazerneoranjepark:['o',1974,2022,'rond 1974 in gebruik, gesloopt na 2021', 'RAD, gemeente Dordrecht', 1976],
 dordwijk:['w',1942,0,'1942, toren 17e eeuw', 'Dordtse monumenten', 1942],
-refajaamstelwijk:['o',1970,2019,'1970, gesloopt vanaf 2019', 'RAD, Dordt Centraal', 1971]
+refajaamstelwijk:['o',1970,2019,'1970, gesloopt vanaf 2019', 'RAD, Dordt Centraal', 1971],
+villadordwijk:['w',1854,0,'1852-1854, vergroot vanaf 1880', "Rijksmonument 497172: gebouwd 1852-1854, vanaf 1880 vergroot in chaletstijl. Model: toestand rond 1940, naar de tekeningen van B. van Bilderbeek (1945-1946) en foto's", 1940]
 };
 /* oude ondergronden: kaart/oud<jaar>.webp, hetzelfde vierkant als grond3d.jpg */
 const KT={
