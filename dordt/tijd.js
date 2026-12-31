@@ -193,7 +193,8 @@ kweekschool:['o',1911,1933,'Herenhuis van voor 1832, in 1911 verbouwd tot kweeks
 pieterboele:['h',1987,0,'Gebouwd in 1893; ligt sinds 1987 als museumschip in de Wolwevershaven', "RAD, foto's 552_408595, 552_307428, 552_322292; steamesteem.com; model rond 2015", 2015],
 villasimpang:['w',1904,1945,'Villa Simpang, gebouwd in 1903 en 1904, verwoest door bommen in januari 1945', 'Regionaal Archief Dordrecht 551_75054, 551_10405, 552_761369, 552_403921 en 552_308402; model rond 1920', 1920],
 werfschouten:['w',1800,1860,'rond 1800 tot na 1856', 'RAD 551_40143, 551_35245, 555_30730; minuutplan 1832; model rond 1826', 1826],
-wantijbad:['o',1936,0,'geopend eind juli 1936; de kleedhokjes, de ingang en de kinderbaden van toen zijn later verdwenen', 'RAD 1187_1081, 555_13187, 552_331579 en BAG; model zomer 1936', 1936]
+wantijbad:['o',1936,0,'geopend eind juli 1936; de kleedhokjes, de ingang en de kinderbaden van toen zijn later verdwenen', 'RAD 1187_1081, 555_13187, 552_331579 en BAG; model zomer 1936', 1936],
+burgerschool:['o',1863,1874,'Stadsburgerschool van 1863, rond 1874 gesloopt voor de aanleg van de Johan de Wittstraat.', 'geveltekening 1863 (RAD 552_231605), foto ca. 1865 (RAD 552_319725); raadsbesluit tot verplaatsing 15 maart 1871, werken gepland tot en met 1874 (Dordrechtsche Courant, aangehaald bij RAD 552_701162); spaarbank op deze plek in 1875 (RAD 552_390830-015); sloopjaar dus ca. 1874; model rond 1865', 1865]
 };
 /* oude ondergronden: kaart/oud<jaar>.webp, hetzelfde vierkant als grond3d.jpg */
 const KT={
