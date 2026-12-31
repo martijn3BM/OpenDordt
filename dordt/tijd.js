@@ -190,7 +190,10 @@ noordhove:['w',1858,1927,'Deze buitenplaats aan de Groenedijk had een brede vera
 domaricor:['w',1890,1933,'Villa Spoorzicht, vanaf 1912 Doma Ricor, rond 1890 gebouwd en in 1933 gesloopt', 'Regionaal Archief Dordrecht 552_230169, 552_230170, 552_130914 en 555_10372; bouwjaar bij benadering; model rond 1914', 1914],
 vleeshal:['h',1659,1834,'Vleeshal met jaarsteen 1659, over de haven gebouwd, gesloopt in 1834', 'RAD 551_36537, 552_231773, 552_131043, 551_35445, 551_35444 en minuutplan 1832 sectie F; model rond 1833', 1833],
 kweekschool:['o',1911,1933,'Herenhuis van voor 1832, in 1911 verbouwd tot kweekschool; de school verhuisde in januari 1933 en het gebouw is kort daarna gesloopt', 'RAD 552_320893, 552_308112, 552_313759, minuutplan 1832; model rond 1912', 1912],
-pieterboele:['h',1987,0,'Gebouwd in 1893; ligt sinds 1987 als museumschip in de Wolwevershaven', "RAD, foto's 552_408595, 552_307428, 552_322292; steamesteem.com; model rond 2015", 2015]
+pieterboele:['h',1987,0,'Gebouwd in 1893; ligt sinds 1987 als museumschip in de Wolwevershaven', "RAD, foto's 552_408595, 552_307428, 552_322292; steamesteem.com; model rond 2015", 2015],
+villasimpang:['w',1904,1945,'Villa Simpang, gebouwd in 1903 en 1904, verwoest door bommen in januari 1945', 'Regionaal Archief Dordrecht 551_75054, 551_10405, 552_761369, 552_403921 en 552_308402; model rond 1920', 1920],
+werfschouten:['w',1800,1860,'rond 1800 tot na 1856', 'RAD 551_40143, 551_35245, 555_30730; minuutplan 1832; model rond 1826', 1826],
+wantijbad:['o',1936,0,'geopend eind juli 1936; de kleedhokjes, de ingang en de kinderbaden van toen zijn later verdwenen', 'RAD 1187_1081, 555_13187, 552_331579 en BAG; model zomer 1936', 1936]
 };
 /* oude ondergronden: kaart/oud<jaar>.webp, hetzelfde vierkant als grond3d.jpg */
 const KT={
