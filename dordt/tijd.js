@@ -125,7 +125,8 @@ bellevue:['w',1840,0,'1840, later verbouwd', 'BAG, RAD', 1965],
 hotelponsen:['w',1911,1978,'verbouwd ca. 1911, gesloopt tussen 1975 en 1980', 'RAD', 1930],
 kalandermolen:['h',1646,1836,'1646, laatst getekend rond 1835, sloopjaar onbekend', 'RAD', 1835],
 geboortehuisdewitt:['h',1700,0,'volgens de BAG 1700, gevel later vernieuwd', 'BAG, RAD', 1925],
-ambachtsschoolkromhout:['o',1893,1991,'1893, gesloopt ca. 1989-1992', 'RAD, BAG', 1908]
+ambachtsschoolkromhout:['o',1893,1991,'1893, gesloopt ca. 1989-1992', 'RAD, BAG', 1908],
+museumstraat32:['h',1750,0,'volgens de BAG 1750, gerestaureerd naar een plan van 1952', 'BAG, RAD', 1955]
 };
 /* oude ondergronden: kaart/oud<jaar>.webp, hetzelfde vierkant als grond3d.jpg */
 const KT={
