@@ -164,7 +164,14 @@ huisvanbewaring:['o',1864,1984,'1859-1864, gesloopt in 1984', 'Nationaal Archief
 kloveniersdoelen:['o',1541,1857,'1541, gesloopt in 1857', 'RAD 551_35476, 551_10305, 551_50113 en 552_260035; model rond 1857', 1857],
 grotekerksplein5:['w',1675,0,'achterhuis 16e eeuw, voorgevel ca. 1675', 'rijksmonument 13416; RAD 552_160411, 552_160412 en 552_330191; model rond 1966', 1966],
 crimpertsalm:['h',1608,0,'1608, In de Steur 17e eeuw', 'gevelsteen RAD 551_30287; foto 552_314764 (1908-1912); model rond 1910', 1910],
-crabbehoff:['w',1913,0,'1913, herbouwd na brand', 'oorkonde RAD 555_14409 (26-6-1913); rijksmonument 13681; model rond 1930', 1930]
+crabbehoff:['w',1913,0,'1913, herbouwd na brand', 'oorkonde RAD 555_14409 (26-6-1913); rijksmonument 13681; model rond 1930', 1930],
+langeijzerenbrug:['o',1856,0,'1856, in de plaats van een houten brug', 'RAD, tekeningen 551_15126 t/m 551_15128; model rond 1856', 1856],
+leuvebrug:['o',1874,1937,'1874, vervangen in 1937', 'RAD, tekeningen 551_15143 en 552_100755; model rond 1874', 1874],
+kosmopoliet:['h',1854,1871,'1854, in 1871 naar Engeland verkocht', 'RAD, tekeningen 551_20041 en 551_36411, foto 552_322147; model rond 1856', 1856],
+kruittoren:['o',1500,1871,'middeleeuws, bouwjaar onbekend; vernieuwd rond 1839, gesloopt 1870 of 1871', 'RAD 552_231607, 552_319776, 552_101269, 555_12797, minuutplan 1832; model rond 1860', 1860],
+bestedelingenhuis:['o',1849,1968,'Hervormd Bestedelingenhuis van 1849, een tehuis voor armen aan het Bagijnhof, in de jaren zestig gesloopt.', "RAD 551_35801, 551_35802, 552_260514, 552_324056, 554_30115 (bijschriften noemen sloop in mei 1965, sloopfoto's zijn van januari 1968); model rond 1930", 1930],
+boardinghouse:['w',1920,1996,'Boarding House voor het personeel van levensverzekeringsmaatschappij Dordrecht, van architect Ed. Cuypers; het hoofdgebouw is voor de nieuwbouw van 1997 gesloopt, de zijvleugels en het woonblok staan er nog.', 'RAD 552_160282 t/m 552_160284, 552_100278, 552_403534, 556_1100, BAG; sloopjaar niet gevonden, eindjaar afgeleid van de nieuwbouw; model rond 1920', 1920],
+mts:['o',1911,1982,'1911-1913, gesloopt ca. 1981-1983', 'RAD 551_20117, 551_20118, 552_230252, 552_760117; model rond 1915', 1915]
 };
 /* oude ondergronden: kaart/oud<jaar>.webp, hetzelfde vierkant als grond3d.jpg */
 const KT={
