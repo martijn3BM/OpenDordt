@@ -196,7 +196,9 @@ werfschouten:['w',1800,1860,'rond 1800 tot na 1856', 'RAD 551_40143, 551_35245, 
 wantijbad:['o',1936,0,'geopend eind juli 1936; de kleedhokjes, de ingang en de kinderbaden van toen zijn later verdwenen', 'RAD 1187_1081, 555_13187, 552_331579 en BAG; model zomer 1936', 1936],
 burgerschool:['o',1863,1874,'Stadsburgerschool van 1863, rond 1874 gesloopt voor de aanleg van de Johan de Wittstraat.', 'geveltekening 1863 (RAD 552_231605), foto ca. 1865 (RAD 552_319725); raadsbesluit tot verplaatsing 15 maart 1871, werken gepland tot en met 1874 (Dordrechtsche Courant, aangehaald bij RAD 552_701162); spaarbank op deze plek in 1875 (RAD 552_390830-015); sloopjaar dus ca. 1874; model rond 1865', 1865],
 damiatebrug:['o',1855,0,'1855, in de plaats van een houten brug; kort daarna hersteld in smeedijzer', 'Informatiebord bij de brug, RAD 555_31095, 552_408626 en 552_408627; model rond 1910', 1910],
-koetshuisweizigt:['w',1886,0,'Koetshuis van de buitenplaats Weizigt, eerste steen 1 mei 1886', 'Monumentenregister 522357, BAG, RAD 552_130331, 552_317513, 552_351716, 552_316985, 552_305484 t/m 552_305492 en 555_30633; model rond 1910', 1910]
+koetshuisweizigt:['w',1886,0,'Koetshuis van de buitenplaats Weizigt, eerste steen 1 mei 1886', 'Monumentenregister 522357, BAG, RAD 552_130331, 552_317513, 552_351716, 552_316985, 552_305484 t/m 552_305492 en 555_30633; model rond 1910', 1910],
+werfgips:['h',1832,1905,'al rond 1832 op de kaart, nog in gebruik in 1905', 'RAD 551_40099, 555_30319, 555_15762, 552_330999, 556_3740; minuutplan 1832; model rond 1835', 1835],
+werfkoopman:['h',1909,1995,'bedrijf sinds rond 1900; de werf zoals hier rond 1971 tot in de jaren negentig', "RAD 555_11824, 552_360013, 552_801885; het einde is geschat naar de laatste foto's; model rond 1971", 1971]
 };
 /* oude ondergronden: kaart/oud<jaar>.webp, hetzelfde vierkant als grond3d.jpg */
 const KT={
