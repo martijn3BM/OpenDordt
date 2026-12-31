@@ -64,7 +64,7 @@ bomkade2:['h',1763,0,'1763','RM',0],
 hogenieuwstraat54:['h',1600,0,'17e eeuw','RM',0],
 hogenieuwstraat55:['h',1733,0,'1733','RM',0],
 schuitenmakersstraat25:['h',1650,0,'na 1650','RM',0],
-postkantoor:['o',1907,1976,'1907 tot ca. 1976','RAD',1907],
+postkantoor:['o',1907,1976,'ontworpen in 1905, gebouwd tot 1907, gesloopt vanaf eind 1975', 'RAD 551_20111 tot en met 551_20114, 551_25005, 551_25006, gevelsteen 1907 op 552_323552; model rond 1907', 1907],
 huisvangijn:['h',1729,0,'1729','RM',0],
 kromhout95:['o',1900,0,'ca. 1900, zo rond 1955','BAG, RAD',1955],
 hollandwijnstraat:['w',1896,0,'1896, zo rond 1932','RM, RAD',1932],
@@ -171,7 +171,12 @@ kosmopoliet:['h',1854,1871,'1854, in 1871 naar Engeland verkocht', 'RAD, tekenin
 kruittoren:['o',1500,1871,'middeleeuws, bouwjaar onbekend; vernieuwd rond 1839, gesloopt 1870 of 1871', 'RAD 552_231607, 552_319776, 552_101269, 555_12797, minuutplan 1832; model rond 1860', 1860],
 bestedelingenhuis:['o',1849,1968,'Hervormd Bestedelingenhuis van 1849, een tehuis voor armen aan het Bagijnhof, in de jaren zestig gesloopt.', "RAD 551_35801, 551_35802, 552_260514, 552_324056, 554_30115 (bijschriften noemen sloop in mei 1965, sloopfoto's zijn van januari 1968); model rond 1930", 1930],
 boardinghouse:['w',1920,1996,'Boarding House voor het personeel van levensverzekeringsmaatschappij Dordrecht, van architect Ed. Cuypers; het hoofdgebouw is voor de nieuwbouw van 1997 gesloopt, de zijvleugels en het woonblok staan er nog.', 'RAD 552_160282 t/m 552_160284, 552_100278, 552_403534, 556_1100, BAG; sloopjaar niet gevonden, eindjaar afgeleid van de nieuwbouw; model rond 1920', 1920],
-mts:['o',1911,1982,'1911-1913, gesloopt ca. 1981-1983', 'RAD 551_20117, 551_20118, 552_230252, 552_760117; model rond 1915', 1915]
+mts:['o',1911,1982,'1911-1913, gesloopt ca. 1981-1983', 'RAD 551_20117, 551_20118, 552_230252, 552_760117; model rond 1915', 1915],
+nutsspaarbank:['w',1913,0,'gebouwd 1912 tot 1913, geopend op 19 december 1913', 'BAG en RAD 552_701786, 552_407971; model rond 1938', 1938],
+amstelwijck:['w',1920,0,'Amstelwijck rond 1920 gebouwd voor burgemeester De Roo van Dubbeldam', 'Regionaal Archief Dordrecht 556_1124 en 552_390580; model rond 1939', 1939],
+schoolmuhring:['o',1911,0,'ontwerp november 1911, gebouwd 1911 tot 1912', 'BAG en RAD 551_20116, 551_15171, 555_16922; model rond 1912', 1912],
+ziekenverpleging:['o',1916,1985,'Ziekenhuis en verplegingstershuis van de Vereeniging tot Ziekenverpleging, gebouwd in 1916, in de jaren tachtig gesloopt', 'Regionaal Archief Dordrecht 552_408461, 556_2258 en 552_331809; sloopjaar bij benadering; model rond 1920', 1920],
+blauwpoort:['o',1672,1910,'Stadspoort van 1672 aan de rivier, gesloopt in 1910', 'RAD 555_20597, 552_408434, 552_400272, 551_36527 en minuutplan 1832 sectie F; model rond 1905', 1905]
 };
 /* oude ondergronden: kaart/oud<jaar>.webp, hetzelfde vierkant als grond3d.jpg */
 const KT={
