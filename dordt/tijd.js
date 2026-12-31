@@ -139,7 +139,17 @@ klokhuys:['o',2008,0,'sinds 2008 klokkenhuis (bouwjaar onbekend)', "Dove's Guide
 kazerneoranjepark:['o',1974,2022,'rond 1974 in gebruik, gesloopt na 2021', 'RAD, gemeente Dordrecht', 1976],
 dordwijk:['w',1942,0,'1942, toren 17e eeuw', 'Dordtse monumenten', 1942],
 refajaamstelwijk:['o',1970,2019,'1970, gesloopt vanaf 2019', 'RAD, Dordt Centraal', 1971],
-villadordwijk:['w',1854,0,'1852-1854, vergroot vanaf 1880', "Rijksmonument 497172: gebouwd 1852-1854, vanaf 1880 vergroot in chaletstijl. Model: toestand rond 1940, naar de tekeningen van B. van Bilderbeek (1945-1946) en foto's", 1940]
+villadordwijk:['w',1854,0,'1852-1854, vergroot vanaf 1880', "Rijksmonument 497172: gebouwd 1852-1854, vanaf 1880 vergroot in chaletstijl. Model: toestand rond 1940, naar de tekeningen van B. van Bilderbeek (1945-1946) en foto's", 1940],
+bahlmann:['h',1897,1927,'1897, vervangen rond 1927', "Bouwtekeningen W. Stok 1897 (RAD 552_131056 t/m 131058), foto's. Einde: bouwjaar van het pand dat er nu staat (BAG). Model: toestand rond 1920", 1920],
+scharlaken:['o',1833,1966,'rond 1833, gesloopt rond 1965', "Opmeting Gemeentewerken 1934 (RAD 552_160098) en foto's. Jaar van de voorgevel uit een reactie bij de beeldbank; het huis zelf is ouder", 1934],
+jacobskapel:['k',1901,0,'1901', "BAG, plattegrond van het ziekenhuis (RAD 552_190206) en foto's; model naar de toestand rond 1946", 1946],
+museumstraat65:['k',1885,0,'1885', "BAG en RAD 552_328769, 552_260283; interieur naar foto's uit 1988-1989", 1988],
+kruiskerk:['k',1936,0,'1936', "RAD 555_12829 en 552_314960 (in gebruik 13 mei 1936), BAG-omtrek, foto's 556_1849 t/m 1854", 1938],
+pauluskerk:['k',1954,0,'1954', "RAD 552_322566 (in gebruik december 1954), BAG-omtrek en foto's; het interieur van de kerkzaal is aangenomen", 1960],
+nieuwapostolisch:['k',1939,0,'1939', 'RAD 555_10443 (in gebruik 3 april 1939), BAG-omtrek en foto 552_309603', 1942],
+engelenburgerbrug:['o',1911,0,'1910-1911; brugwachtershuisje na 1960 gesloopt', 'RAD 554_20030, 551_70294, 552_331769, tekening 552_131065', 1912],
+brugwachterswoning:['w',1910,0,'1910', "Tegelbord in de gevel (RAD 552_720292), foto's 554_32869 en 1186_1310, BAG-omtrek", 1955],
+huistemerwede:['o',1320,0,'14e eeuw, ruïne sinds 1418-1421', "Monumentenregister 14046, AHN, BGT en foto's van de ruïne", 2014]
 };
 /* oude ondergronden: kaart/oud<jaar>.webp, hetzelfde vierkant als grond3d.jpg */
 const KT={
