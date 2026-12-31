@@ -155,7 +155,8 @@ wolwevershaven38:['w',1721,0,'voorgevel 1721, achtergevel 1742', 'Veerman Bouwhi
 lipsmerwede:['h',1920,2017,'1919-1920, gesloopt tussen 2010 en 2018', "RAD 552_303631, 552_303640, 552_315649, luchtfoto's PDOK en Topotijdreis", 1923],
 landserf:['o',1750,0,'ca. 1750 (BAG: 1795)', 'Geveltekeningen RAD 551_40057 en 551_40058, opmeting 552_160384, Rijksmonument 13492; model naar de tekeningen van rond 1750', 1750],
 vuilpoort:['o',1578,1864,'1578-1864', 'RAD 555_16934, 551_35346, minuutplan 1832; model rond 1864', 1864],
-riedijkspoort:['o',1589,1832,'1589-1832', 'Rapport Dordrecht Ondergronds 161, RAD 551_35371, 551_35374, 551_35376, minuutplan 1832; model rond 1830', 1830]
+riedijkspoort:['o',1589,1832,'1589-1832', 'Rapport Dordrecht Ondergronds 161, RAD 551_35371, 551_35374, 551_35376, minuutplan 1832; model rond 1830', 1830],
+villamaria:['w',1881,1959,'ca. 1881, gesloopt in 1959', 'RAD 551_15196 t/m 15199, 551_45012 en sloopfoto 552_324343; plaats naar kadastrale kaart 552_160031; model rond 1890', 1890]
 };
 /* oude ondergronden: kaart/oud<jaar>.webp, hetzelfde vierkant als grond3d.jpg */
 const KT={
