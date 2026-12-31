@@ -176,7 +176,14 @@ nutsspaarbank:['w',1913,0,'gebouwd 1912 tot 1913, geopend op 19 december 1913', 
 amstelwijck:['w',1920,0,'Amstelwijck rond 1920 gebouwd voor burgemeester De Roo van Dubbeldam', 'Regionaal Archief Dordrecht 556_1124 en 552_390580; model rond 1939', 1939],
 schoolmuhring:['o',1911,0,'ontwerp november 1911, gebouwd 1911 tot 1912', 'BAG en RAD 551_20116, 551_15171, 555_16922; model rond 1912', 1912],
 ziekenverpleging:['o',1916,1985,'Ziekenhuis en verplegingstershuis van de Vereeniging tot Ziekenverpleging, gebouwd in 1916, in de jaren tachtig gesloopt', 'Regionaal Archief Dordrecht 552_408461, 556_2258 en 552_331809; sloopjaar bij benadering; model rond 1920', 1920],
-blauwpoort:['o',1672,1910,'Stadspoort van 1672 aan de rivier, gesloopt in 1910', 'RAD 555_20597, 552_408434, 552_400272, 551_36527 en minuutplan 1832 sectie F; model rond 1905', 1905]
+blauwpoort:['o',1672,1910,'Stadspoort van 1672 aan de rivier, gesloopt in 1910', 'RAD 555_20597, 552_408434, 552_400272, 551_36527 en minuutplan 1832 sectie F; model rond 1905', 1905],
+oranjehotel:['h',1902,1963,'Hotel met café en restaurant, gebouwd in 1902 en gesloopt in 1963', 'RAD 552_324430, 555_13016 en plattegronden 552_101761-101763; model rond 1914', 1914],
+weekhout:['h',1775,0,'huis uit de achttiende eeuw of ouder, verbouwd rond 1910', 'bouwjaar 1775 volgens de BAG; verbouwing RAD 552_130172 en 552_130173; model rond 1912', 1912],
+bouvy:['h',1800,0,'pakhuis van rond 1800 of eerder; hier zat tot 1926 de glasfabriek van Bouvy', 'bouwjaar 1800 volgens de BAG (schatting); RAD 552_314283, 1913-1917; model rond 1915', 1915],
+gemeenteschool3:['o',1860,1905,'Gemeenteschool no. 3, een openbare lagere school op de plaats van de linkerhelft van het Oude Vrouwenhuis; rond 1905 gesloopt voor het postkantoor.', 'ontwerp G.N. Itz 1860 (RAD 552_260352), bouwjaar dus ca. 1860; foto 1899-1901 (RAD 555_10071); sloop ca. 1905: grond voor het postkantoor in 1904 verkocht (RAD 551_45001), bestek 1905 (RAD 551_25005); model rond 1900', 1900],
+oudevrouwenhuis:['w',1625,1904,'Oude Vrouwenhuis van 1625, tot rond 1790 een tehuis voor oude vrouwen, daarna onder meer kazerne, soepkokerij en bewaarschool; in 1904 verkocht voor het postkantoor.', 'bouwjaar en verkoop: RAD 551_45001 en 551_35773; sloop dus 1904 of kort daarna; poort in 1908 naar de Hofstraat: RAD 552_332405; model rond 1900', 1900],
+musissacrum:['o',1881,1913,'geopend als sociëteit met concertzaal; omstreeks 1912 of 1913 afgebrand', 'RAD 552_101297, 555_15472 en 552_131021; model rond 1904', 1904],
+vriesepoort:['o',1630,1833,'Stadspoort met het jaartal 1630 (volgens een bijschrift gesticht in 1604), gesloopt in 1833', 'RAD 552_231598, 551_35390, 552_404768, 551_35389 en minuutplan 1832 sectie H; model rond 1832', 1832]
 };
 /* oude ondergronden: kaart/oud<jaar>.webp, hetzelfde vierkant als grond3d.jpg */
 const KT={
