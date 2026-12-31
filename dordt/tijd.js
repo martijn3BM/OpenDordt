@@ -130,7 +130,11 @@ museumstraat32:['h',1750,0,'volgens de BAG 1750, gerestaureerd naar een plan van
 vriesestraat:['h',1700,0,'volgens de BAG 1700', 'BAG, RAD', 1956],
 catharijnepoort:['o',1652,0,'1652', 'Rijksmonumentenregister', 2016],
 pelserstraat25:['h',1650,1971,'mogelijk 16e of 17e eeuw (bouwjaar onbekend), afgebroken rond 1970', 'RAD', 1950],
-spoorhefbrug:['o',1994,0,'1994, gebouwd vanaf 1991', 'ProRail, Wikipedia', 2016]
+spoorhefbrug:['o',1994,0,'1994, gebouwd vanaf 1991', 'ProRail, Wikipedia', 2016],
+pelikaan:['w',1784,1959,'1784, wieken weg in 1928, gesloopt in december 1959', 'Molendatabase, RAD', 1920],
+zeelt:['w',1688,1922,'1688, gesloopt in 1922', 'Molendatabase, RAD', 1900],
+windhond:['w',1685,1916,'1685, gesloopt in 1916', 'Molendatabase, RAD', 1905],
+noordscheboer:['w',1700,1895,'1700, gesloopt in 1895', 'Molendatabase, RAD', 1890]
 };
 /* oude ondergronden: kaart/oud<jaar>.webp, hetzelfde vierkant als grond3d.jpg */
 const KT={
